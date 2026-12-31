@@ -70,7 +70,7 @@ Target: v0.2.0
 - [ ] Establish CSS design tokens
 - [ ] Implement Coast appearance
 - [ ] Implement Tide appearance
-- [ ] Implement light, dark and system preferences
+- [ ] Implement Coast and Tide preferences
 - [ ] Implement typography system
 - [ ] Implement responsive layouts
 - [ ] Implement accessible UI components

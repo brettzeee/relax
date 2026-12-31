@@ -1,0 +1,22 @@
+<div
+  class="appearance-control"
+  data-appearance-control
+  hidden
+>
+  <label for="Appearance-{{ section.id }}">
+    {{ 'appearance.label' | t }}
+  </label>
+
+  <select
+    id="Appearance-{{ section.id }}"
+    data-relax-appearance
+  >
+    <option value="coast">
+      {{ 'appearance.coast' | t }}
+    </option>
+
+    <option value="tide">
+      {{ 'appearance.tide' | t }}
+    </option>
+  </select>
+</div>

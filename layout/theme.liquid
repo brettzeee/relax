@@ -1,12 +1,25 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code | escape }}">
+<html
+  lang="{{ request.locale.iso_code | escape }}"
+  data-default-appearance="{{ settings.default_appearance | default: 'coast' | escape }}"
+  data-appearance="{{ settings.default_appearance | default: 'coast' | escape }}"
+  data-theme-editor="{{ request.design_mode }}"
+>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     {% render 'meta-tags' %}
 
+    {% render 'appearance-init' %}
+
+    {{ 'relax-tokens.css' | asset_url | stylesheet_tag }}
     {{ 'relax-core.css' | asset_url | stylesheet_tag }}
+
+    <script
+      type="module"
+      src="{{ 'relax-appearance.js' | asset_url }}"
+    ></script>
 
     {{ content_for_header }}
   </head>

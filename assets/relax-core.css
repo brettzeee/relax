@@ -12,10 +12,10 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1f302c;
-  background-color: #f8f7f4;
+  font-family: var(--font-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-background);
 }
 
 main {
@@ -28,8 +28,8 @@ main {
   inset-inline-start: 1rem;
   z-index: 1000;
   padding: 0.75rem 1rem;
-  color: #ffffff;
-  background-color: #183c35;
+  color: var(--color-accent-contrast);
+  background-color: var(--color-accent);
 }
 
 .skip-link:focus {
@@ -37,7 +37,7 @@ main {
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
 
@@ -64,16 +64,16 @@ main {
 /* Global section groups */
 
 .site-header {
-  border-block-end: 1px solid #deded8;
+  border-block-end: 1px solid var(--color-border);
 }
 
 .site-footer {
-  border-block-start: 1px solid #deded8;
+  border-block-start: 1px solid var(--color-border);
 }
 
 .site-header__inner,
 .site-footer__inner {
-  max-inline-size: 80rem;
+  max-inline-size: var(--container-standard);
   margin-inline: auto;
   padding: 1.25rem 1.5rem;
   display: flex;
@@ -113,7 +113,7 @@ main {
 /* Core page layouts */
 
 .page-content {
-  max-inline-size: 75ch;
+  max-inline-size: var(--container-reading);
   margin-inline: auto;
   padding: 3rem 1.5rem;
 }
@@ -152,12 +152,38 @@ main {
   display: inline-block;
   margin-block-start: 1rem;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.375rem;
-  background-color: #183c35;
-  color: #ffffff;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
   text-decoration: none;
 }
 
 .core-button:hover {
-  background-color: #275448;
+  background-color: var(--color-accent-hover);
+}
+
+/* Appearance selection */
+
+.appearance-control:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.appearance-control label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.appearance-control select {
+  min-block-size: var(--touch-target);
+  max-inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
 }

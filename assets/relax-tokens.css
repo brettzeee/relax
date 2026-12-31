@@ -1,0 +1,126 @@
+/*
+ * RELAX Canvas - Semantic Design Tokens
+ * Author: Brett Zierath
+ */
+
+/* Coast - default appearance */
+
+:root {
+  color-scheme: light;
+
+  --color-background: #F8F5EE;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #E9DFCD;
+  --color-surface-elevated: #FFFFFF;
+
+  --color-text: #233D43;
+  --color-text-muted: #50646A;
+
+  --color-border: #D8CDBD;
+  --color-border-strong: #85745F;
+
+  --color-accent: #316F73;
+  --color-accent-contrast: #FFFFFF;
+  --color-accent-hover: #26575A;
+  --color-accent-decorative: #8EB8AC;
+  --color-accent-warm: #A68B70;
+
+  --color-link: #26575A;
+  --color-focus: #316F73;
+
+  --color-success: #236447;
+  --color-warning: #795311;
+  --color-error: #A33030;
+  --color-overlay: rgb(12 21 27 / 60%);
+
+  /* Typography */
+
+  --font-body: system-ui, sans-serif;
+  --font-heading: system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 4rem;
+
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+
+  /* Spacing */
+
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Layout */
+
+  --container-reading: 45rem;
+  --container-standard: 80rem;
+  --container-wide: 100rem;
+
+  --touch-target: 2.75rem;
+
+  /* Border radius */
+
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Motion */
+
+  --motion-instant: 0ms;
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --motion-slow: 350ms;
+}
+
+/* Tide - dark appearance */
+
+:root[data-appearance="tide"] {
+  color-scheme: dark;
+
+  --color-background: #0C151B;
+  --color-surface: #14242D;
+  --color-surface-secondary: #223640;
+  --color-surface-elevated: #14242D;
+
+  --color-text: #E2ECEC;
+  --color-text-muted: #A6B9BE;
+
+  --color-border: #344853;
+  --color-border-strong: #728993;
+
+  --color-accent: #74C6BB;
+  --color-accent-contrast: #0C151B;
+  --color-accent-hover: #97D8CF;
+  --color-accent-decorative: #74C6BB;
+  --color-accent-warm: #C5A574;
+
+  --color-link: #74C6BB;
+  --color-focus: #74C6BB;
+
+  --color-success: #84CDA7;
+  --color-warning: #E5BE7A;
+  --color-error: #FF9B9B;
+  --color-overlay: rgb(0 0 0 / 70%);
+}
