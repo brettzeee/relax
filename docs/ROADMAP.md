@@ -43,7 +43,7 @@ Target: v0.0.1
 - [ ] Establish development store
 - [ ] Export and audit existing theme source
 - [ ] Establish current storefront performance baseline
-- [ ] Commit and push project foundation
+- [x] Commit and push project foundation
 - [ ] Close Milestone 000
 
 ## Milestone 001 - RELAX Core
