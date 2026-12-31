@@ -7,8 +7,8 @@ for elegant, immersive commerce experiences.
 
 - Author: Brett Zierath
 - Status: Pre-Alpha
-- Version: 0.1.0
-- Current Milestone: 002 - RELAX Canvas, Global and Motion
+- Version: 0.2.0
+- Current Milestone: 003 - RELAX Discover
 - Flagship Implementation: NatureRelaxation.com
 
 ## Philosophy

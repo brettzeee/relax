@@ -1,3 +1,4 @@
+{% if settings.enable_localization_controls %}
 {% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
   <div class="localization-controls">
 
@@ -65,4 +66,5 @@
     {% endif %}
 
   </div>
+{% endif %}
 {% endif %}
