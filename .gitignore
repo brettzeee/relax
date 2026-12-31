@@ -1,0 +1,47 @@
+# RELAX — Shopify Theme
+
+# Node.js
+node_modules/
+npm-debug.log*
+coverage/
+
+# Shopify local development
+.shopify/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python utilities
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Testing artifacts
+playwright-report/
+test-results/
+lighthouse-reports/
+
+# Private merchant data
+private/
+exports/
+backups/
+.secrets/
+
+# Build artifacts
+dist/
+*.zip
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
