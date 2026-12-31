@@ -1,0 +1,49 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="{{ routes.root_url }}">
+      {{ shop.name | escape }}
+    </a>
+
+    {% if section.settings.menu.links.size > 0 %}
+      <nav aria-label="{{ 'navigation.primary' | t }}">
+        <ul class="navigation-list" role="list">
+          {% for link in section.settings.menu.links %}
+            <li>
+              <a
+                href="{{ link.url }}"
+                {% if link.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

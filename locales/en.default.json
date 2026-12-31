@@ -3,6 +3,17 @@
     "skip_to_content": "Skip to content"
   },
   "general": {
-    "development_preview": "RELAX Core development preview"
+    "development_preview": "RELAX Core development preview",
+    "return_home": "Return to homepage"
+  },
+  "navigation": {
+    "primary": "Main navigation",
+    "footer": "Footer navigation"
+  },
+  "templates": {
+    "404": {
+      "title": "Page not found",
+      "description": "The page you are looking for is unavailable."
+    }
   }
 }

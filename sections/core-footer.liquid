@@ -1,0 +1,49 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    {% if section.settings.menu.links.size > 0 %}
+      <nav aria-label="{{ 'navigation.footer' | t }}">
+        <ul class="navigation-list" role="list">
+          {% for link in section.settings.menu.links %}
+            <li>
+              <a
+                href="{{ link.url }}"
+                {% if link.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
+    <small>
+      &copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}
+    </small>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu",
+      "default": "footer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}
