@@ -8,7 +8,10 @@
   },
   "navigation": {
     "primary": "Navegación principal",
-    "footer": "Navegación del pie de página"
+    "footer": "Navegación del pie de página",
+    "menu": "Menú",
+    "view_all": "Ver todo",
+    "close_menu": "Cerrar menú"
   },
   "templates": {
     "404": {

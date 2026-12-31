@@ -95,3 +95,54 @@ on pushes and pull requests.
 The workflow does not deploy or publish Shopify themes.
 
 Production deployment requires explicit merchant approval.
+
+## Git and Pull Request Workflow
+
+Beginning with Milestone 003, RELAX uses a pull
+request-based development workflow.
+
+1. Create a feature branch from main.
+2. Implement changes through focused commits.
+3. Run local theme and automated validation.
+4. Push the feature branch to GitHub.
+5. Open a pull request using the project template.
+6. Review changes and verify continuous integration.
+7. Resolve outstanding review findings.
+8. Merge approved changes into main.
+9. Create annotated tags for milestone releases.
+
+Merge commits are preferred to preserve development
+history.
+
+Direct changes to main should be avoided.
+
+Branch protection and required CI checks will be
+enabled where supported by the repository plan.
+
+Pull requests must document intentionally deferred
+features and validation requirements.
+
+Merging a pull request does not authorize production
+theme deployment.
+
+## Theme Editor Synchronization
+
+The recommended development command is:
+
+    npm run dev -- --theme-editor-sync
+
+This allows theme editor configuration changes to
+synchronize with local theme files.
+
+When reconciliation is required:
+
+- Prefer local source code and maintained locale files.
+- Review merchant configuration differences individually.
+- Preserve intentional remote configuration changes.
+- Do not commit store-specific development settings as
+  reusable theme defaults without review.
+
+If Shopify store data appears outdated, compare the
+localhost preview with the hosted development preview.
+
+Temporary diagnostics must be removed before committing.

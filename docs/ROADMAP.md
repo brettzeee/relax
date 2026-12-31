@@ -89,9 +89,9 @@ validation are deferred to Milestone 008.
 
 Target: v0.3.0
 
-- [ ] Implement header and navigation
-- [ ] Implement configurable mega menu
-- [ ] Implement mobile navigation drawer
+- [x] Implement header and navigation
+- [x] Implement configurable mega menu
+- [x] Implement mobile navigation drawer
 - [ ] Implement footer
 - [ ] Implement predictive search
 - [ ] Implement search results

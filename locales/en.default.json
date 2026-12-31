@@ -8,7 +8,10 @@
   },
   "navigation": {
     "primary": "Main navigation",
-    "footer": "Footer navigation"
+    "footer": "Footer navigation",
+    "menu": "Menu",
+    "view_all": "View all",
+    "close_menu": "Close menu"
   },
   "templates": {
     "404": {
