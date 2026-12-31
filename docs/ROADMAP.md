@@ -60,8 +60,8 @@ Target: v0.1.0
 - [x] Configure development dependencies
 - [x] Configure Theme Check
 - [x] Establish automated testing foundation
-- [ ] Configure continuous integration
-- [ ] Verify development theme preview
+- [x] Configure continuous integration
+- [x] Verify development theme preview
 
 ## Milestone 002 - RELAX Canvas, Global and Motion
 
