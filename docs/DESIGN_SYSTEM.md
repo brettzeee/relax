@@ -553,3 +553,23 @@ A component is accepted when:
 
 These will be resolved through implementation
 and visual testing rather than assumed final.
+
+## 24. Appearance Preference Decision
+
+RELAX supports exactly two visitor-selectable appearances:
+
+- Coast: Light, coastal and restorative.
+- Tide: Dark, cinematic and immersive.
+
+Coast is the initial merchant default.
+
+Visitor preferences persist locally.
+
+Automatic operating system color scheme detection
+is intentionally excluded to simplify the experience.
+
+Reduced-motion accessibility preferences remain supported
+independently of appearance selection.
+
+The appearance selector uses native radio controls
+styled as a compact segmented control.

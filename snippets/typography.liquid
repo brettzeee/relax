@@ -1,0 +1,17 @@
+{% if settings.custom_fonts_enabled %}
+  {% style %}
+    {% render 'font-faces', font: settings.body_font %}
+
+    {% unless settings.heading_font == settings.body_font %}
+      {% render 'font-faces', font: settings.heading_font %}
+    {% endunless %}
+
+    :root {
+      --font-body: {{ settings.body_font.family }},
+        {{ settings.body_font.fallback_families | default: 'sans-serif' }};
+
+      --font-heading: {{ settings.heading_font.family }},
+        {{ settings.heading_font.fallback_families | default: 'sans-serif' }};
+    }
+  {% endstyle %}
+{% endif %}

@@ -5,9 +5,9 @@
 - Project: RELAX
 - Author: Brett Zierath
 - Status: Pre-Alpha
-- Current Version: 0.0.1
+- Current Version: 0.2.0
 - Release Target: 1.0.0
-- Current Milestone: 000
+- Current Milestone: 003
 - Flagship Implementation: NatureRelaxation.com
 
 ## Milestone 000 - Discovery and Development Environment
@@ -67,18 +67,23 @@ Target: v0.1.0
 
 Target: v0.2.0
 
-- [ ] Establish CSS design tokens
-- [ ] Implement Coast appearance
-- [ ] Implement Tide appearance
-- [ ] Implement light, dark and system preferences
-- [ ] Implement typography system
-- [ ] Implement responsive layouts
-- [ ] Implement accessible UI components
-- [ ] Implement reduced-motion support
-- [ ] Establish locale architecture
-- [ ] Implement RTL foundation
-- [ ] Implement native Shopify localization controls
-- [ ] Test international currency formatting
+- [x] Establish CSS design tokens
+- [x] Implement Coast appearance
+- [x] Implement Tide appearance
+- [x] Implement Coast and Tide preferences
+- [x] Implement typography system
+- [x] Implement responsive layouts
+- [x] Implement accessible UI components
+- [x] Implement reduced-motion support
+- [x] Establish locale architecture
+- [x] Implement RTL foundation
+- [x] Implement native Shopify localization controls
+- [x] Implement merchant-configurable localization visibility
+- [x] Disable localization selectors by default
+- [x] Close Milestone 002
+
+International currency formatting and live localization
+validation are deferred to Milestone 008.
 
 ## Milestone 003 - RELAX Discover
 
@@ -171,6 +176,8 @@ Target: v0.9.0
 - [ ] Complete mobile device testing
 - [ ] Complete accessibility testing
 - [ ] Complete RTL and translation testing
+- [ ] Validate live Shopify localization controls
+- [ ] Test international currency formatting
 - [ ] Complete light and dark contrast testing
 - [ ] Complete performance benchmarking
 - [ ] Optimize images, CSS and JavaScript

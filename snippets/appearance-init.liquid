@@ -1,0 +1,27 @@
+<script>
+  (() => {
+    const root = document.documentElement;
+    const valid = ['coast', 'tide'];
+
+    let preference = valid.includes(
+      root.dataset.defaultAppearance
+    )
+      ? root.dataset.defaultAppearance
+      : 'coast';
+
+    if (root.dataset.themeEditor !== 'true') {
+      try {
+        const saved = localStorage.getItem('relax:appearance');
+
+        if (valid.includes(saved)) {
+          preference = saved;
+        }
+      } catch {
+        // Storage may be unavailable.
+      }
+    }
+
+    root.dataset.appearancePreference = preference;
+    root.dataset.appearance = preference;
+  })();
+</script>

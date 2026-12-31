@@ -1,0 +1,30 @@
+{
+  "accessibility": {
+    "skip_to_content": "Ir al contenido"
+  },
+  "general": {
+    "development_preview": "Vista previa de desarrollo de RELAX Core",
+    "return_home": "Volver al inicio"
+  },
+  "navigation": {
+    "primary": "Navegación principal",
+    "footer": "Navegación del pie de página"
+  },
+  "templates": {
+    "404": {
+      "title": "Página no encontrada",
+      "description": "La página que buscas no está disponible."
+    }
+  },
+  "appearance": {
+    "label": "Apariencia",
+    "coast": "Coast",
+    "tide": "Tide"
+  },
+  "localization": {
+    "country": "País o región",
+    "language": "Idioma",
+    "apply_country": "Actualizar país",
+    "apply_language": "Actualizar idioma"
+  }
+}

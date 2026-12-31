@@ -3,8 +3,63 @@
     "name": "theme_info",
     "theme_name": "RELAX",
     "theme_author": "Brett Zierath",
-    "theme_version": "0.1.0",
+    "theme_version": "0.2.0",
     "theme_documentation_url": "https://github.com/brettzeee/relax",
     "theme_support_url": "https://github.com/brettzeee/relax/issues"
+  },
+  {
+    "name": "Appearance",
+    "settings": [
+      {
+        "type": "select",
+        "id": "default_appearance",
+        "label": "Default appearance",
+        "options": [
+          {
+            "value": "coast",
+            "label": "Coast"
+          },
+          {
+            "value": "tide",
+            "label": "Tide"
+          }
+        ],
+        "default": "coast"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "custom_fonts_enabled",
+        "label": "Use custom fonts",
+        "default": false
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Body font",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Heading font",
+        "default": "assistant_n4"
+      }
+    ]
+  },
+  {
+    "name": "Localization",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_localization_controls",
+        "label": "Enable language and country selectors",
+        "default": false
+      }
+    ]
   }
 ]

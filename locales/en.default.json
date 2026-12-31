@@ -15,5 +15,16 @@
       "title": "Page not found",
       "description": "The page you are looking for is unavailable."
     }
+  },
+  "appearance": {
+    "label": "Appearance",
+    "coast": "Coast",
+    "tide": "Tide"
+  },
+  "localization": {
+    "country": "Country / region",
+    "language": "Language",
+    "apply_country": "Update country",
+    "apply_language": "Update language"
   }
 }

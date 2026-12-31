@@ -1,0 +1,29 @@
+<fieldset
+  class="appearance-control"
+  data-appearance-control
+  hidden
+>
+  <legend class="appearance-control__legend">
+    {{ 'appearance.label' | t }}
+  </legend>
+
+  <label class="appearance-control__option">
+    <input
+      type="radio"
+      name="relax-appearance-{{ section.id }}"
+      value="coast"
+      data-relax-appearance
+    >
+    <span>{{ 'appearance.coast' | t }}</span>
+  </label>
+
+  <label class="appearance-control__option">
+    <input
+      type="radio"
+      name="relax-appearance-{{ section.id }}"
+      value="tide"
+      data-relax-appearance
+    >
+    <span>{{ 'appearance.tide' | t }}</span>
+  </label>
+</fieldset>

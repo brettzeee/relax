@@ -1,0 +1,25 @@
+{%- liquid
+  assign locale_parts = locale_code | downcase | split: '-'
+  assign language_code = locale_parts | first
+
+  assign rtl_languages = 'ar,ckb,dv,fa,he,ks,nqo,ps,sd,syr,ug,ur,yi' | split: ','
+  assign rtl_scripts = 'arab,hebr,thaa,nkoo,adlm,syrc,rohg' | split: ','
+  assign ltr_scripts = 'latn,cyrl' | split: ','
+
+  assign direction = 'ltr'
+
+  if rtl_languages contains language_code
+    assign direction = 'rtl'
+  endif
+
+  for part in locale_parts
+    if rtl_scripts contains part
+      assign direction = 'rtl'
+      break
+    elsif ltr_scripts contains part
+      assign direction = 'ltr'
+      break
+    endif
+  endfor
+-%}
+{{- direction -}}

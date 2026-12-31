@@ -1,0 +1,26 @@
+<section class="page-content">
+  <h1>{{ product.title | escape }}</h1>
+
+  {% assign current_variant = product.selected_or_first_available_variant %}
+
+  <div class="product-price">
+    {% if current_variant != blank %}
+      {% render 'money', amount: current_variant.price %}
+    {% else %}
+      {% render 'money', amount: product.price %}
+    {% endif %}
+  </div>
+
+  {% if product.description != blank %}
+    <div class="rte">
+      {{ product.description }}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": []
+}
+{% endschema %}
