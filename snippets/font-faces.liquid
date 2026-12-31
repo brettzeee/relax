@@ -1,0 +1,19 @@
+{%- unless font.system? -%}
+  {{ font | font_face: font_display: 'swap' }}
+
+  {%- assign bold_font = font | font_modify: 'weight', 'bold' -%}
+  {%- assign italic_font = font | font_modify: 'style', 'italic' -%}
+  {%- assign bold_italic_font = bold_font | font_modify: 'style', 'italic' -%}
+
+  {%- if bold_font != blank -%}
+    {{ bold_font | font_face: font_display: 'swap' }}
+  {%- endif -%}
+
+  {%- if italic_font != blank -%}
+    {{ italic_font | font_face: font_display: 'swap' }}
+  {%- endif -%}
+
+  {%- if bold_italic_font != blank -%}
+    {{ bold_italic_font | font_face: font_display: 'swap' }}
+  {%- endif -%}
+{%- endunless -%}

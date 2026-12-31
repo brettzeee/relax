@@ -124,3 +124,46 @@
   --color-error: #FF9B9B;
   --color-overlay: rgb(0 0 0 / 70%);
 }
+
+/* Fluid layout tokens */
+
+:root {
+  --page-gutter: clamp(
+    var(--space-4),
+    3vw,
+    var(--space-8)
+  );
+
+  --section-spacing: clamp(
+    var(--space-8),
+    6vw,
+    var(--space-20)
+  );
+
+  --heading-1: clamp(
+    var(--text-3xl),
+    calc(1.5rem + 2vw),
+    var(--text-5xl)
+  );
+
+  --heading-2: clamp(
+    var(--text-2xl),
+    calc(1.25rem + 1.5vw),
+    var(--text-4xl)
+  );
+}
+
+/* RELAX Motion - Accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-instant: 0ms;
+    --motion-fast: 0ms;
+    --motion-normal: 0ms;
+    --motion-slow: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

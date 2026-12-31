@@ -14,6 +14,7 @@
     {% render 'appearance-init' %}
 
     {{ 'relax-tokens.css' | asset_url | stylesheet_tag }}
+    {% render 'typography' %}
     {{ 'relax-core.css' | asset_url | stylesheet_tag }}
 
     <script
