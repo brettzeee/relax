@@ -67,17 +67,17 @@ Target: v0.1.0
 
 Target: v0.2.0
 
-- [ ] Establish CSS design tokens
-- [ ] Implement Coast appearance
-- [ ] Implement Tide appearance
-- [ ] Implement Coast and Tide preferences
-- [ ] Implement typography system
-- [ ] Implement responsive layouts
-- [ ] Implement accessible UI components
-- [ ] Implement reduced-motion support
-- [ ] Establish locale architecture
-- [ ] Implement RTL foundation
-- [ ] Implement native Shopify localization controls
+- [x] Establish CSS design tokens
+- [x] Implement Coast appearance
+- [x] Implement Tide appearance
+- [x] Implement Coast and Tide preferences
+- [x] Implement typography system
+- [x] Implement responsive layouts
+- [x] Implement accessible UI components
+- [x] Implement reduced-motion support
+- [x] Establish locale architecture
+- [x] Implement RTL foundation
+- [x] Implement native Shopify localization controls
 - [ ] Test international currency formatting
 
 ## Milestone 003 - RELAX Discover

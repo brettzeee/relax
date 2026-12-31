@@ -41,7 +41,14 @@ function initializeAppearance() {
     document.querySelectorAll(
       '[data-relax-appearance]'
     ).forEach(control => {
-      control.value = preference;
+      if (
+        control instanceof HTMLInputElement &&
+        control.type === 'radio'
+      ) {
+        control.checked = control.value === preference;
+      } else {
+        control.value = preference;
+      }
 
       const container = control.closest(
         '[data-appearance-control]'
@@ -80,8 +87,15 @@ function initializeAppearance() {
     const control = event.target;
 
     if (
-      control instanceof HTMLSelectElement &&
-      control.matches('[data-relax-appearance]')
+      control.matches?.('[data-relax-appearance]') &&
+      (
+        control instanceof HTMLSelectElement ||
+        (
+          control instanceof HTMLInputElement &&
+          control.type === 'radio' &&
+          control.checked
+        )
+      )
     ) {
       apply(control.value, true);
     }

@@ -1,0 +1,30 @@
+{
+  "accessibility": {
+    "skip_to_content": "انتقل إلى المحتوى"
+  },
+  "general": {
+    "development_preview": "معاينة تطوير RELAX Core",
+    "return_home": "العودة إلى الصفحة الرئيسية"
+  },
+  "navigation": {
+    "primary": "التنقل الرئيسي",
+    "footer": "التنقل في تذييل الصفحة"
+  },
+  "templates": {
+    "404": {
+      "title": "الصفحة غير موجودة",
+      "description": "الصفحة التي تبحث عنها غير متاحة."
+    }
+  },
+  "appearance": {
+    "label": "المظهر",
+    "coast": "Coast",
+    "tide": "Tide"
+  },
+  "localization": {
+    "country": "البلد أو المنطقة",
+    "language": "اللغة",
+    "apply_country": "تحديث البلد",
+    "apply_language": "تحديث اللغة"
+  }
+}

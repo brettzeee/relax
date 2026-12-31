@@ -47,3 +47,34 @@ test('invalid merchant fallback defaults to Coast', () => {
     'coast'
   );
 });
+
+import { readFileSync } from 'node:fs';
+
+test('appearance selector offers only Coast and Tide', () => {
+  const markup = readFileSync(
+    'snippets/appearance-control.liquid',
+    'utf8'
+  );
+
+  const choices = Array.from(
+    markup.matchAll(/value="([^"]+)"/g),
+    match => match[1]
+  );
+
+  assert.deepEqual(choices, ['coast', 'tide']);
+});
+
+test('appearance selector uses native radio controls', () => {
+  const markup = readFileSync(
+    'snippets/appearance-control.liquid',
+    'utf8'
+  );
+
+  assert.equal(
+    (markup.match(/type="radio"/g) || []).length,
+    2
+  );
+
+  assert.ok(markup.includes('<fieldset'));
+  assert.ok(markup.includes('<legend'));
+});

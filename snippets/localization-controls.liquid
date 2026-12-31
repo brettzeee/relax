@@ -1,0 +1,68 @@
+{% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
+  <div class="localization-controls">
+
+    {% if localization.available_countries.size > 1 %}
+      {% assign country_form_id = 'CountryForm-' | append: section.id %}
+
+      {% form 'localization', id: country_form_id, class: 'localization-form' %}
+        <label for="Country-{{ section.id }}">
+          {{ 'localization.country' | t }}
+        </label>
+
+        <select
+          id="Country-{{ section.id }}"
+          name="country_code"
+        >
+          {% for country in localization.available_countries %}
+            <option
+              value="{{ country.iso_code | escape }}"
+              {% if country.iso_code == localization.country.iso_code %}
+                selected
+              {% endif %}
+            >
+              {{ country.name | escape }}
+              ({{ country.currency.iso_code | escape }})
+            </option>
+          {% endfor %}
+        </select>
+
+        <button type="submit" class="localization-button">
+          {{ 'localization.apply_country' | t }}
+        </button>
+      {% endform %}
+    {% endif %}
+
+    {% if localization.available_languages.size > 1 %}
+      {% assign language_form_id = 'LanguageForm-' | append: section.id %}
+
+      {% form 'localization', id: language_form_id, class: 'localization-form' %}
+        <label for="Language-{{ section.id }}">
+          {{ 'localization.language' | t }}
+        </label>
+
+        <select
+          id="Language-{{ section.id }}"
+          name="language_code"
+        >
+          {% for language in localization.available_languages %}
+            <option
+              value="{{ language.iso_code | escape }}"
+              lang="{{ language.iso_code | escape }}"
+              dir="auto"
+              {% if language.iso_code == localization.language.iso_code %}
+                selected
+              {% endif %}
+            >
+              {{ language.endonym_name | escape }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <button type="submit" class="localization-button">
+          {{ 'localization.apply_language' | t }}
+        </button>
+      {% endform %}
+    {% endif %}
+
+  </div>
+{% endif %}

@@ -1,6 +1,7 @@
 <!doctype html>
 <html
   lang="{{ request.locale.iso_code | escape }}"
+  dir="{% render 'text-direction', locale_code: request.locale.iso_code %}"
   data-default-appearance="{{ settings.default_appearance | default: 'coast' | escape }}"
   data-appearance="{{ settings.default_appearance | default: 'coast' | escape }}"
   data-theme-editor="{{ request.design_mode }}"

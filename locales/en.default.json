@@ -20,5 +20,11 @@
     "label": "Appearance",
     "coast": "Coast",
     "tide": "Tide"
+  },
+  "localization": {
+    "country": "Country / region",
+    "language": "Language",
+    "apply_country": "Update country",
+    "apply_language": "Update language"
   }
 }
