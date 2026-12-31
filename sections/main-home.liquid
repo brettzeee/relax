@@ -1,0 +1,24 @@
+<section class="development-preview">
+  <h1>{{ section.settings.heading | default: shop.name | escape }}</h1>
+
+  <p>{{ 'general.development_preview' | t }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Home",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome to RELAX"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home"
+    }
+  ]
+}
+{% endschema %}

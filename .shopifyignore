@@ -1,0 +1,16 @@
+private/**
+exports/**
+backups/**
+.secrets/**
+.env*
+docs/**
+scripts/**
+tests/**
+.github/**
+.git/**
+node_modules/**
+.venv/**
+coverage/**
+dist/**
+*.zip
+*.md

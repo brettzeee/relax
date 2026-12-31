@@ -1,0 +1,49 @@
+/*
+ * RELAX Core
+ * Original Shopify theme
+ * Author: Brett Zierath
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1f302c;
+  background-color: #f8f7f4;
+}
+
+main {
+  min-block-size: 100vh;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -10rem;
+  inset-inline-start: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  background-color: #183c35;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.development-preview {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}

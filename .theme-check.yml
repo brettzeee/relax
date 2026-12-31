@@ -1,0 +1,12 @@
+extends:
+  - theme-check:recommended
+
+ignore:
+  - 'private/**'
+  - 'exports/**'
+  - 'backups/**'
+  - 'node_modules/**'
+  - 'docs/**'
+  - 'scripts/**'
+  - 'tests/**'
+  - 'dist/**'
