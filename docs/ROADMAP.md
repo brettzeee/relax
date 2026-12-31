@@ -50,16 +50,16 @@ Target: v0.0.1
 
 Target: v0.1.0
 
-- [ ] Establish original Shopify theme foundation
-- [ ] Create theme layout
-- [ ] Configure theme settings schema
-- [ ] Establish JSON templates
-- [ ] Establish section groups
-- [ ] Implement reusable Liquid snippets
-- [ ] Establish modular JavaScript architecture
-- [ ] Configure development dependencies
-- [ ] Configure Theme Check
-- [ ] Establish automated testing foundation
+- [x] Establish original Shopify theme foundation
+- [x] Create theme layout
+- [x] Configure theme settings schema
+- [x] Establish JSON templates
+- [x] Establish section groups
+- [x] Implement reusable Liquid snippets
+- [x] Establish modular JavaScript architecture
+- [x] Configure development dependencies
+- [x] Configure Theme Check
+- [x] Establish automated testing foundation
 - [ ] Configure continuous integration
 - [ ] Verify development theme preview
 

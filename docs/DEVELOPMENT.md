@@ -55,3 +55,43 @@ No independent production server is required.
 NatureRelaxation.com is the flagship implementation of RELAX,
 but the theme architecture must remain reusable across
 different Shopify stores and merchant catalogs.
+
+## Project Commands
+
+Install locked development dependencies:
+
+    npm ci
+
+Start the Shopify development preview:
+
+    npm run dev
+
+Validate the Shopify theme:
+
+    npm run check:theme
+
+Execute automated tests:
+
+    npm test
+
+Execute all local validation:
+
+    npm run check
+
+## Development Dependencies
+
+Shopify CLI is installed as an exact-version development
+dependency. The npm lockfile is committed to source control.
+
+RELAX has no third-party storefront runtime dependencies.
+
+Automated JavaScript tests use the native Node.js test runner.
+
+## Continuous Integration
+
+GitHub Actions runs Theme Check and automated tests
+on pushes and pull requests.
+
+The workflow does not deploy or publish Shopify themes.
+
+Production deployment requires explicit merchant approval.

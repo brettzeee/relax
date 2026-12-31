@@ -1,0 +1,18 @@
+<section class="error-page">
+  <p class="error-page__code">404</p>
+
+  <h1>{{ 'templates.404.title' | t }}</h1>
+
+  <p>{{ 'templates.404.description' | t }}</p>
+
+  <a class="core-button" href="{{ routes.root_url }}">
+    {{ 'general.return_home' | t }}
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "404 page",
+  "settings": []
+}
+{% endschema %}

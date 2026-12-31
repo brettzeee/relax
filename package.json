@@ -1,0 +1,17 @@
+{
+  "name": "relax-shopify-theme",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A performance-first, modular Shopify theme.",
+  "author": "Brett Zierath",
+  "type": "module",
+  "scripts": {
+    "dev": "shopify theme dev --store relax-d5xgrgij.myshopify.com",
+    "check:theme": "shopify theme check --fail-level error",
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "npm run check:theme && npm test"
+  },
+  "devDependencies": {
+    "@shopify/cli": "5.2.10"
+  }
+}
