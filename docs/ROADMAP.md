@@ -41,7 +41,7 @@ Target: v0.0.1
 - [x] Establish integration requirements
 - [x] Confirm Shopify development access
 - [x] Establish development store
-- [ ] Export and audit existing theme source
+- [x] Export and audit existing theme source
 - [ ] Establish current storefront performance baseline
 - [x] Commit and push project foundation
 - [ ] Close Milestone 000
