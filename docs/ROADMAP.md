@@ -39,8 +39,8 @@ Target: v0.0.1
 - [x] Establish accessibility standards
 - [x] Establish migration strategy
 - [x] Establish integration requirements
-- [ ] Confirm Shopify development access
-- [ ] Establish development store
+- [x] Confirm Shopify development access
+- [x] Establish development store
 - [ ] Export and audit existing theme source
 - [ ] Establish current storefront performance baseline
 - [x] Commit and push project foundation
