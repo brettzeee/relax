@@ -5,9 +5,9 @@
 - Project: RELAX
 - Author: Brett Zierath
 - Status: Pre-Alpha
-- Current Version: 0.2.0
+- Current Version: 0.3.0
 - Release Target: 1.0.0
-- Current Milestone: 003
+- Current Milestone: 004
 - Flagship Implementation: NatureRelaxation.com
 
 ## Milestone 000 - Discovery and Development Environment
@@ -89,16 +89,21 @@ validation are deferred to Milestone 008.
 
 Target: v0.3.0
 
-- [ ] Implement header and navigation
-- [ ] Implement configurable mega menu
-- [ ] Implement mobile navigation drawer
-- [ ] Implement footer
-- [ ] Implement predictive search
-- [ ] Implement search results
-- [ ] Implement collection templates
-- [ ] Implement native storefront filtering
-- [ ] Implement sorting and pagination
-- [ ] Implement breadcrumbs
+- [x] Implement header and navigation
+- [x] Implement configurable mega menu
+- [x] Implement mobile navigation drawer
+- [x] Implement footer
+- [x] Implement predictive search
+- [x] Implement search results
+- [x] Implement collection templates
+- [x] Implement native storefront filtering
+- [x] Implement sorting and pagination
+- [x] Implement breadcrumbs
+- [x] Implement collection directory
+- [x] Implement shared collection and search filters
+- [x] Establish custom SVG iconography
+- [x] Establish pull request workflow
+- [x] Close Milestone 003
 
 ## Milestone 004 - RELAX Commerce
 

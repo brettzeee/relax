@@ -1,28 +1,129 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
-    {% render 'localization-controls', section: section %}
-    {% if section.settings.menu.links.size > 0 %}
-      <nav aria-label="{{ 'navigation.footer' | t }}">
-        <ul class="navigation-list" role="list">
-          {% for link in section.settings.menu.links %}
-            <li>
-              <a
-                href="{{ link.url }}"
-                {% if link.current %}
-                  aria-current="page"
-                {% endif %}
-              >
-                {{ link.title | escape }}
-              </a>
-            </li>
+
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-brand__link" href="{{ routes.root_url }}">
+          {% if section.settings.logo != blank %}
+            {{
+              section.settings.logo
+              | image_url: width: 400
+              | image_tag:
+                widths: '120, 180, 240, 360, 400',
+                loading: 'lazy',
+                class: 'footer-brand__image',
+                alt: shop.name
+            }}
+          {% else %}
+            {{ shop.name | escape }}
+          {% endif %}
+        </a>
+
+        {% if section.settings.description != blank %}
+          <div class="footer-brand__description rte">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.youtube_url != blank
+          or section.settings.instagram_url != blank
+          or section.settings.facebook_url != blank
+          or section.settings.x_url != blank
+        %}
+          <ul
+            class="footer-social"
+            role="list"
+            aria-label="{{ 'footer.social_links' | t }}"
+          >
+            {% if section.settings.youtube_url != blank %}
+              <li>
+                <a href="{{ section.settings.youtube_url | escape }}">
+                  YouTube
+                </a>
+              </li>
+            {% endif %}
+
+            {% if section.settings.instagram_url != blank %}
+              <li>
+                <a href="{{ section.settings.instagram_url | escape }}">
+                  Instagram
+                </a>
+              </li>
+            {% endif %}
+
+            {% if section.settings.facebook_url != blank %}
+              <li>
+                <a href="{{ section.settings.facebook_url | escape }}">
+                  Facebook
+                </a>
+              </li>
+            {% endif %}
+
+            {% if section.settings.x_url != blank %}
+              <li>
+                <a href="{{ section.settings.x_url | escape }}">
+                  X
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        {% endif %}
+      </div>
+
+      {% if section.settings.menu.links.size > 0
+        or section.blocks.size > 0
+      %}
+        <nav
+          class="footer-navigation"
+          aria-label="{{ 'navigation.footer' | t }}"
+        >
+          {% render 'footer-menu',
+            menu: section.settings.menu,
+            heading: section.settings.menu_heading
+          %}
+
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'menu_column' %}
+                {% render 'footer-menu',
+                  menu: block.settings.menu,
+                  heading: block.settings.heading,
+                  block: block
+                %}
+            {% endcase %}
           {% endfor %}
-        </ul>
-      </nav>
+        </nav>
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_newsletter %}
+      {% render 'newsletter-form', section_id: section.id %}
     {% endif %}
 
-    <small>
-      &copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}
-    </small>
+    {% render 'localization-controls', section: section %}
+
+    <div class="footer-bottom">
+      <small>
+        &copy; {{ 'now' | date: '%Y' }}
+        {{ shop.name | escape }}
+      </small>
+
+      {% if section.settings.show_policies and shop.policies.size > 0 %}
+        <nav aria-label="{{ 'footer.policies' | t }}">
+          <ul class="footer-policies" role="list">
+            {% for policy in shop.policies %}
+              {% if policy.url != blank %}
+                <li>
+                  <a href="{{ policy.url | escape }}">
+                    {{ policy.title | escape }}
+                  </a>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
   </div>
 </footer>
 
@@ -33,12 +134,86 @@
   "enabled_on": {
     "groups": ["footer"]
   },
+  "max_blocks": 6,
   "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Brand description"
+    },
+    {
+      "type": "text",
+      "id": "menu_heading",
+      "label": "Primary menu heading"
+    },
     {
       "type": "link_list",
       "id": "menu",
-      "label": "Footer menu",
+      "label": "Primary footer menu",
       "default": "footer"
+    },
+    {
+      "type": "header",
+      "content": "Social media"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "x_url",
+      "label": "X URL"
+    },
+    {
+      "type": "header",
+      "content": "Additional features"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Enable newsletter signup",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "Show store policies",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_column",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
     }
   ],
   "presets": [

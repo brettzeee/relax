@@ -1,0 +1,42 @@
+{% assign image_alt = block.settings.image.alt | default: menu_title %}
+
+{% if block.settings.title != blank %}
+  {% assign image_alt = '' %}
+{% endif %}
+
+<aside
+  class="mega-menu__feature"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.link != blank %}
+    <a
+      class="mega-menu__feature-link"
+      href="{{ block.settings.link | escape }}"
+    >
+  {% else %}
+    <div class="mega-menu__feature-content">
+  {% endif %}
+
+  {{
+    block.settings.image
+    | image_url: width: 900
+    | image_tag:
+      widths: '240, 360, 480, 640, 900',
+      sizes: '320px',
+      loading: 'lazy',
+      class: 'mega-menu__feature-image',
+      alt: image_alt
+  }}
+
+  {% if block.settings.title != blank %}
+    <span class="mega-menu__feature-title">
+      {{ block.settings.title | escape }}
+    </span>
+  {% endif %}
+
+  {% if block.settings.link != blank %}
+    </a>
+  {% else %}
+    </div>
+  {% endif %}
+</aside>

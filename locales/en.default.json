@@ -1,6 +1,7 @@
 {
   "accessibility": {
-    "skip_to_content": "Skip to content"
+    "skip_to_content": "Skip to content",
+    "breadcrumbs": "Breadcrumbs"
   },
   "general": {
     "development_preview": "RELAX Core development preview",
@@ -8,7 +9,11 @@
   },
   "navigation": {
     "primary": "Main navigation",
-    "footer": "Footer navigation"
+    "footer": "Footer navigation",
+    "menu": "Menu",
+    "view_all": "View all",
+    "close_menu": "Close menu",
+    "home": "Home"
   },
   "templates": {
     "404": {
@@ -26,5 +31,47 @@
     "language": "Language",
     "apply_country": "Update country",
     "apply_language": "Update language"
+  },
+  "footer": {
+    "newsletter_heading": "Stay connected",
+    "newsletter_description": "Subscribe to receive news and updates by email.",
+    "email": "Email address",
+    "subscribe": "Subscribe",
+    "newsletter_success": "Thank you for subscribing.",
+    "social_links": "Social media",
+    "policies": "Store policies"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search the store",
+    "submit": "Search",
+    "view_all": "View all results",
+    "products": "Products",
+    "collections": "Collections",
+    "pages": "Pages",
+    "articles": "Articles",
+    "loading": "Searching...",
+    "unavailable": "Suggestions unavailable. You can still search.",
+    "suggestions_available": "Search suggestions available.",
+    "no_suggestions": "No suggestions found. Try a full search.",
+    "no_results": "No results found.",
+    "results": "Results",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "catalog": {
+    "filters": "Filters",
+    "sort_by": "Sort by",
+    "apply": "Apply filters and sorting",
+    "reset": "Reset filters and sorting",
+    "minimum_price": "Minimum price",
+    "maximum_price": "Maximum price",
+    "no_products": "No products found.",
+    "products": "Products",
+    "sold_out": "Sold out",
+    "from": "From",
+    "pagination": "Pagination",
+    "collections": "Collections",
+    "no_collections": "No collections found."
   }
 }

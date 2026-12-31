@@ -1,0 +1,47 @@
+<article class="product-card">
+  <a
+    class="product-card__link"
+    href="{{ product.url | escape }}"
+  >
+    {% if product.featured_image != blank %}
+      <div class="product-card__media">
+        {{
+          product.featured_image
+          | image_url: width: 960
+          | image_tag:
+            widths: '240, 360, 480, 720, 960',
+            sizes: '(min-width: 64rem) 25vw, 90vw',
+            loading: image_loading,
+            alt: '',
+            class: 'product-card__image'
+        }}
+
+        {% unless product.available %}
+          <span class="product-card__badge">
+            {{ 'catalog.sold_out' | t }}
+          </span>
+        {% endunless %}
+      </div>
+    {% endif %}
+
+    <div class="product-card__content">
+      <h2 class="product-card__title">
+        {{ product.title | escape }}
+      </h2>
+
+      <p class="product-card__price money">
+        {% if product.price_varies %}
+          {{ 'catalog.from' | t }}
+        {% endif %}
+
+        {{ product.price_min | money_with_currency }}
+      </p>
+
+      {% if product.featured_image == blank %}
+        {% unless product.available %}
+          <small>{{ 'catalog.sold_out' | t }}</small>
+        {% endunless %}
+      {% endif %}
+    </div>
+  </a>
+</article>

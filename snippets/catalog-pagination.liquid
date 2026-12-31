@@ -1,0 +1,22 @@
+{% if paginate.pages > 1 %}
+  <nav
+    class="catalog-pagination"
+    aria-label="{{ 'catalog.pagination' | t }}"
+  >
+    {% if paginate.previous %}
+      <a href="{{ paginate.previous.url | escape }}">
+        {{ 'search.previous' | t }}
+      </a>
+    {% endif %}
+
+    <span aria-current="page">
+      {{ paginate.current_page }} / {{ paginate.pages }}
+    </span>
+
+    {% if paginate.next %}
+      <a href="{{ paginate.next.url | escape }}">
+        {{ 'search.next' | t }}
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}

@@ -1,0 +1,55 @@
+<relax-predictive-search
+  data-endpoint="{{ routes.predictive_search_url }}"
+  data-loading-message="{{ 'search.loading' | t }}"
+  data-error-message="{{ 'search.unavailable' | t }}"
+>
+  <details class="header-search">
+    <summary class="header-search__toggle">
+      {% render 'icon', name: 'search' %}
+      <span class="header-search__label">
+        {{ 'search.title' | t }}
+      </span>
+    </summary>
+
+    <div class="header-search__panel">
+      <div class="header-search__inner">
+        <form action="{{ routes.search_url }}" method="get" role="search">
+          <label for="HeaderSearch-{{ section_id }}">
+            {{ 'search.title' | t }}
+          </label>
+
+          <div class="header-search__fields">
+            <input
+              id="HeaderSearch-{{ section_id }}"
+              type="search"
+              name="q"
+              placeholder="{{ 'search.placeholder' | t }}"
+              autocomplete="off"
+              data-search-input
+              required
+            >
+
+            <input
+              type="hidden"
+              name="options[prefix]"
+              value="last"
+            >
+
+            <button type="submit">
+              {{ 'search.submit' | t }}
+            </button>
+          </div>
+
+          <p
+            class="header-search__status"
+            data-search-status
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <div data-search-results hidden></div>
+        </form>
+      </div>
+    </div>
+  </details>
+</relax-predictive-search>

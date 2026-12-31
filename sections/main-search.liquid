@@ -1,0 +1,126 @@
+<section class="search-page">
+  <h1>{{ 'search.title' | t }}</h1>
+
+  <form
+    action="{{ routes.search_url }}"
+    method="get"
+    role="search"
+  >
+    <label for="MainSearch-{{ section.id }}">
+      {{ 'search.title' | t }}
+    </label>
+
+    <div class="header-search__fields">
+      <input
+        id="MainSearch-{{ section.id }}"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.placeholder' | t }}"
+        required
+      >
+
+      <input
+        type="hidden"
+        name="options[prefix]"
+        value="last"
+      >
+
+      <button type="submit">
+        {{ 'search.submit' | t }}
+      </button>
+    </div>
+  </form>
+
+  {% if search.performed %}
+    {% assign encoded_terms = search.terms | url_encode %}
+    {% assign reset_url = routes.search_url
+      | append: '?q='
+      | append: encoded_terms
+      | append: '&options%5Bprefix%5D=last'
+    %}
+
+    {% if search.types != blank %}
+      {% assign encoded_types = search.types | join: ',' | url_encode %}
+      {% assign reset_url = reset_url
+        | append: '&type='
+        | append: encoded_types
+      %}
+    {% endif %}
+
+    <div class="collection-layout search-page__layout">
+      {% render 'catalog-filters',
+        catalog: search,
+        catalog_kind: 'search',
+        catalog_url: routes.search_url,
+        reset_url: reset_url,
+        section_id: section.id
+      %}
+
+      <div class="collection-content">
+    <p class="search-page__count">
+      {{ 'search.results' | t }}:
+      {{ search.results_count }}
+    </p>
+
+    {% if search.results_count == 0 %}
+      <p>{{ 'search.no_results' | t }}</p>
+    {% else %}
+      {% paginate search.results by 24 %}
+        <ul class="search-results-grid" role="list">
+          {% for result in search.results %}
+            <li class="search-result-card">
+              <a href="{{ result.url | escape }}">
+                {% assign image = result.featured_image | default: result.image %}
+
+                {% if image != blank %}
+                  {{
+                    image
+                    | image_url: width: 720
+                    | image_tag:
+                      widths: '240, 360, 480, 720',
+                      sizes: '(min-width: 64rem) 320px, 90vw',
+                      loading: 'lazy',
+                      alt: '',
+                      class: 'search-result-card__image'
+                  }}
+                {% endif %}
+
+                <h2>{{ result.title | escape }}</h2>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% if paginate.pages > 1 %}
+          <div class="search-pagination">
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url | escape }}">
+                {{ 'search.previous' | t }}
+              </a>
+            {% endif %}
+
+            <span>
+              {{ paginate.current_page }} / {{ paginate.pages }}
+            </span>
+
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url | escape }}">
+                {{ 'search.next' | t }}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endpaginate %}
+    {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

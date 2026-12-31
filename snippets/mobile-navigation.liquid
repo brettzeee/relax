@@ -1,0 +1,137 @@
+<relax-mobile-navigation
+  class="site-header__mobile-navigation"
+>
+  <button
+    type="button"
+    class="mobile-navigation__trigger"
+    data-drawer-trigger
+    aria-controls="MobileNavigation-{{ section_id }}"
+    aria-expanded="false"
+    hidden
+  >
+    {% render 'icon', name: 'menu' %}
+    {{ 'navigation.menu' | t }}
+  </button>
+
+  <details data-drawer-fallback>
+    <summary class="mobile-navigation__toggle">
+      {% render 'icon', name: 'menu' %}
+      {{ 'navigation.menu' | t }}
+    </summary>
+
+    <nav aria-label="{{ 'navigation.primary' | t }}">
+      <ul class="mobile-navigation__list" role="list">
+        {% for link in menu.links %}
+          <li>
+            {% if link.links.size > 0 %}
+              <details class="mobile-navigation__group">
+                <summary>
+                  {{ link.title | escape }}
+                  {% render 'icon', name: 'chevron-down' %}
+                </summary>
+
+                {% if link.url != blank and link.url != '#' %}
+                  <a href="{{ link.url | escape }}">
+                    {{ 'navigation.view_all' | t }}:
+                    {{ link.title | escape }}
+                  </a>
+                {% endif %}
+
+                <ul
+                  class="mobile-navigation__children"
+                  role="list"
+                >
+                  {% for child in link.links %}
+                    <li>
+                      {% if child.links.size > 0 %}
+                        <details class="mobile-navigation__group">
+                          <summary>
+                            {{ child.title | escape }}
+                            {% render 'icon', name: 'chevron-down' %}
+                          </summary>
+
+                          {% if child.url != blank and child.url != '#' %}
+                            <a href="{{ child.url | escape }}">
+                              {{ 'navigation.view_all' | t }}:
+                              {{ child.title | escape }}
+                            </a>
+                          {% endif %}
+
+                          <ul
+                            class="mobile-navigation__children"
+                            role="list"
+                          >
+                            {% for grandchild in child.links %}
+                              <li>
+                                <a
+                                  href="{{ grandchild.url | escape }}"
+                                  {% if grandchild.current %}
+                                    aria-current="page"
+                                  {% endif %}
+                                >
+                                  {{ grandchild.title | escape }}
+                                </a>
+                              </li>
+                            {% endfor %}
+                          </ul>
+                        </details>
+                      {% else %}
+                        <a
+                          href="{{ child.url | escape }}"
+                          {% if child.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{ child.title | escape }}
+                        </a>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% else %}
+              <a
+                href="{{ link.url | escape }}"
+                {% if link.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{ link.title | escape }}
+              </a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </details>
+
+  <dialog
+    id="MobileNavigation-{{ section_id }}"
+    class="mobile-navigation__drawer"
+    aria-labelledby="MobileNavigationTitle-{{ section_id }}"
+    data-drawer-dialog
+  >
+    <div class="mobile-navigation__drawer-inner">
+      <div class="mobile-navigation__drawer-header">
+        <h2
+          id="MobileNavigationTitle-{{ section_id }}"
+          class="mobile-navigation__drawer-title"
+        >
+          {{ 'navigation.menu' | t }}
+        </h2>
+
+        <button
+          type="button"
+          class="mobile-navigation__close"
+          data-drawer-close
+          aria-label="{{ 'navigation.close_menu' | t }}"
+          autofocus
+        >
+          {% render 'icon', name: 'close' %}
+        </button>
+      </div>
+
+      <div data-drawer-content></div>
+    </div>
+  </dialog>
+</relax-mobile-navigation>

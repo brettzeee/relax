@@ -1,0 +1,101 @@
+<nav
+  class="site-header__desktop-navigation"
+  aria-label="{{ 'navigation.primary' | t }}"
+>
+  <ul class="navigation-list desktop-navigation__list" role="list">
+    {% for link in menu.links %}
+      {% assign feature_block = nil %}
+      {% assign menu_handle = link.title | handleize %}
+
+      {% for block in blocks %}
+        {% if block.type == 'mega_promotion' %}
+          {% assign feature_handle = block.settings.menu_item | handleize %}
+
+          {% if feature_handle == menu_handle and block.settings.image != blank %}
+            {% assign feature_block = block %}
+            {% break %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      <li class="desktop-navigation__item">
+        {% if link.links.size > 0 %}
+          <details
+            class="mega-menu"
+            name="relax-mega-menu-{{ section_id }}"
+            data-relax-mega-menu
+          >
+            <summary class="mega-menu__toggle">
+              {{ link.title | escape }}
+              {% render 'icon', name: 'chevron-down' %}
+            </summary>
+
+            <div class="mega-menu__panel">
+              <div class="mega-menu__inner{% if feature_block %} mega-menu__inner--featured{% endif %}">
+                <div class="mega-menu__navigation">
+                <ul class="mega-menu__grid" role="list">
+                  {% for child in link.links %}
+                    <li class="mega-menu__group">
+                      <a
+                        class="mega-menu__heading"
+                        href="{{ child.url | escape }}"
+                        {% if child.current %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{ child.title | escape }}
+                      </a>
+
+                      {% if child.links.size > 0 %}
+                        <ul class="mega-menu__links" role="list">
+                          {% for grandchild in child.links %}
+                            <li>
+                              <a
+                                href="{{ grandchild.url | escape }}"
+                                {% if grandchild.current %}
+                                  aria-current="page"
+                                {% endif %}
+                              >
+                                {{ grandchild.title | escape }}
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+
+                {% if link.url != blank and link.url != '#' %}
+                  <a
+                    class="mega-menu__view-all"
+                    href="{{ link.url | escape }}"
+                    {% if link.current %}
+                      aria-current="page"
+                    {% endif %}
+                  >
+                    {{ 'navigation.view_all' | t }}:
+                    {{ link.title | escape }}
+                  </a>
+                {% endif %}
+                </div>
+
+                {% if feature_block %}
+                  {% render 'mega-menu-feature', block: feature_block, menu_title: link.title %}
+                {% endif %}
+              </div>
+            </div>
+          </details>
+        {% else %}
+          <a
+            href="{{ link.url | escape }}"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{ link.title | escape }}
+          </a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

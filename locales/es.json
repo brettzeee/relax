@@ -1,6 +1,7 @@
 {
   "accessibility": {
-    "skip_to_content": "Ir al contenido"
+    "skip_to_content": "Ir al contenido",
+    "breadcrumbs": "Ruta de navegación"
   },
   "general": {
     "development_preview": "Vista previa de desarrollo de RELAX Core",
@@ -8,7 +9,11 @@
   },
   "navigation": {
     "primary": "Navegación principal",
-    "footer": "Navegación del pie de página"
+    "footer": "Navegación del pie de página",
+    "menu": "Menú",
+    "view_all": "Ver todo",
+    "close_menu": "Cerrar menú",
+    "home": "Inicio"
   },
   "templates": {
     "404": {
@@ -26,5 +31,47 @@
     "language": "Idioma",
     "apply_country": "Actualizar país",
     "apply_language": "Actualizar idioma"
+  },
+  "footer": {
+    "newsletter_heading": "Mantente conectado",
+    "newsletter_description": "Suscríbete para recibir noticias y novedades por correo electrónico.",
+    "email": "Correo electrónico",
+    "subscribe": "Suscribirse",
+    "newsletter_success": "Gracias por suscribirte.",
+    "social_links": "Redes sociales",
+    "policies": "Políticas de la tienda"
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar en la tienda",
+    "submit": "Buscar",
+    "view_all": "Ver todos los resultados",
+    "products": "Productos",
+    "collections": "Colecciones",
+    "pages": "Páginas",
+    "articles": "Artículos",
+    "loading": "Buscando...",
+    "unavailable": "Sugerencias no disponibles. Puedes seguir buscando.",
+    "suggestions_available": "Sugerencias de búsqueda disponibles.",
+    "no_suggestions": "No hay sugerencias. Prueba una búsqueda completa.",
+    "no_results": "No se encontraron resultados.",
+    "results": "Resultados",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "catalog": {
+    "filters": "Filtros",
+    "sort_by": "Ordenar por",
+    "apply": "Aplicar filtros y orden",
+    "reset": "Restablecer filtros y orden",
+    "minimum_price": "Precio mínimo",
+    "maximum_price": "Precio máximo",
+    "no_products": "No se encontraron productos.",
+    "products": "Productos",
+    "sold_out": "Agotado",
+    "from": "Desde",
+    "pagination": "Paginación",
+    "collections": "Colecciones",
+    "no_collections": "No se encontraron colecciones."
   }
 }

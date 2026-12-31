@@ -1,28 +1,36 @@
-<header class="site-header">
+<header
+  class="site-header"
+  style="--header-logo-width: {{ section.settings.logo_width }}px;"
+>
   <div class="site-header__inner">
     <a class="site-brand" href="{{ routes.root_url }}">
-      {{ shop.name | escape }}
+      {% if section.settings.logo != blank %}
+        {{
+          section.settings.logo
+          | image_url: width: 600
+          | image_tag:
+            widths: '120, 180, 240, 360, 480, 600',
+            loading: 'eager',
+            class: 'site-brand__image',
+            alt: shop.name
+        }}
+      {% else %}
+        {{ shop.name | escape }}
+      {% endif %}
     </a>
 
     {% if section.settings.menu.links.size > 0 %}
-      <nav aria-label="{{ 'navigation.primary' | t }}">
-        <ul class="navigation-list" role="list">
-          {% for link in section.settings.menu.links %}
-            <li>
-              <a
-                href="{{ link.url }}"
-                {% if link.current %}
-                  aria-current="page"
-                {% endif %}
-              >
-                {{ link.title | escape }}
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
-      </nav>
+      {% render 'desktop-navigation', menu: section.settings.menu, section_id: section.id, blocks: section.blocks %}
     {% endif %}
-    {% render 'appearance-control', section: section %}
+
+    <div class="site-header__actions">
+      {% render 'predictive-search', section_id: section.id %}
+      {% render 'appearance-control', section: section %}
+    </div>
+
+    {% if section.settings.menu.links.size > 0 %}
+      {% render 'mobile-navigation', menu: section.settings.menu, section_id: section.id %}
+    {% endif %}
   </div>
 </header>
 
@@ -31,9 +39,26 @@
   "name": "Header",
   "limit": 1,
   "enabled_on": {
-    "groups": ["header"]
+    "groups": [
+      "header"
+    ]
   },
   "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Store logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 160
+    },
     {
       "type": "link_list",
       "id": "menu",
@@ -45,6 +70,36 @@
     {
       "name": "Header"
     }
-  ]
+  ],
+  "blocks": [
+    {
+      "type": "mega_promotion",
+      "name": "Mega menu feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Top-level menu item",
+          "info": "Enter the matching navigation item title."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Featured image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Featured heading"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Featured link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12
 }
 {% endschema %}

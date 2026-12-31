@@ -1,0 +1,27 @@
+{% if menu.links.size > 0 %}
+  <div
+    class="footer-menu"
+    {% if block != blank %}
+      {{ block.shopify_attributes }}
+    {% endif %}
+  >
+    <h2 class="footer-heading">
+      {{ heading | default: menu.title | escape }}
+    </h2>
+
+    <ul class="footer-menu__links" role="list">
+      {% for link in menu.links %}
+        <li>
+          <a
+            href="{{ link.url | escape }}"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{ link.title | escape }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

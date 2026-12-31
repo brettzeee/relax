@@ -1,0 +1,71 @@
+{% if predictive_search.performed %}
+  {% assign resources = predictive_search.resources %}
+  {% assign result_count = resources.products.size
+    | plus: resources.collections.size
+    | plus: resources.pages.size
+    | plus: resources.articles.size
+  %}
+
+  {% assign announcement = 'search.suggestions_available' | t %}
+
+  {% if result_count == 0 %}
+    {% assign announcement = 'search.no_suggestions' | t %}
+  {% endif %}
+
+  <div
+    class="predictive-search-results"
+    data-predictive-results
+    data-announcement="{{ announcement | escape }}"
+  >
+    {% assign resource_types = 'products,collections,pages,articles' | split: ',' %}
+
+    {% for resource_type in resource_types %}
+      {% assign results = resources[resource_type] %}
+
+      {% if results.size > 0 %}
+        {% assign heading_key = 'search.' | append: resource_type %}
+
+        <div class="predictive-search__group">
+          <h2 class="predictive-search__heading">
+            {{ heading_key | t }}
+          </h2>
+
+          <ul class="predictive-search__list" role="list">
+            {% for result in results %}
+              <li>
+                <a
+                  class="predictive-search__item"
+                  href="{{ result.url | escape }}"
+                >
+                  {% assign image = result.featured_image | default: result.image %}
+
+                  {% if image != blank %}
+                    {{
+                      image
+                      | image_url: width: 160
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: '',
+                        class: 'predictive-search__image'
+                    }}
+                  {% endif %}
+
+                  <span>{{ result.title | escape }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% if result_count > 0 %}
+      <button
+        type="submit"
+        class="predictive-search__view-all"
+      >
+        {{ 'search.view_all' | t }}
+      </button>
+    {% endif %}
+  </div>
+{% endif %}
