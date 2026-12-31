@@ -42,9 +42,9 @@ Target: v0.0.1
 - [x] Confirm Shopify development access
 - [x] Establish development store
 - [x] Export and audit existing theme source
-- [ ] Establish current storefront performance baseline
+- [x] Establish current storefront performance baseline
 - [x] Commit and push project foundation
-- [ ] Close Milestone 000
+- [x] Close Milestone 000
 
 ## Milestone 001 - RELAX Core
 

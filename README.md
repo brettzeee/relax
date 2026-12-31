@@ -8,7 +8,7 @@ for elegant, immersive commerce experiences.
 - Author: Brett Zierath
 - Status: Pre-Alpha
 - Version: 0.0.1
-- Current Milestone: 000 - Discovery and Development Environment
+- Current Milestone: 001 - RELAX Core
 - Flagship Implementation: NatureRelaxation.com
 
 ## Philosophy
