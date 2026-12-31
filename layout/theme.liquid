@@ -29,6 +29,10 @@
       src="{{ 'relax-navigation.js' | asset_url }}"
       defer
     ></script>
+    <script
+      src="{{ 'relax-search.js' | asset_url }}"
+      defer
+    ></script>
   </head>
 
   <body>
@@ -39,7 +43,8 @@
     {% sections 'header-group' %}
 
     <main id="MainContent" tabindex="-1">
-      {{ content_for_layout }}
+      {% render 'breadcrumbs' %}
+    {{ content_for_layout }}
     </main>
 
     {% sections 'footer-group' %}

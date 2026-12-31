@@ -1,0 +1,156 @@
+<aside class="catalog-controls">
+  <form action="{{ catalog_url }}" method="get">
+
+    {% if catalog_kind == 'search' %}
+      <input
+        type="hidden"
+        name="q"
+        value="{{ catalog.terms | escape }}"
+      >
+
+      <input
+        type="hidden"
+        name="options[prefix]"
+        value="last"
+      >
+
+      {% if catalog.types != blank %}
+        <input
+          type="hidden"
+          name="type"
+          value="{{ catalog.types | join: ',' | escape }}"
+        >
+      {% endif %}
+    {% endif %}
+
+    {% if catalog.sort_options.size > 0 %}
+      <div class="catalog-sort">
+        <label for="CatalogSort-{{ section_id }}">
+          {{ 'catalog.sort_by' | t }}
+        </label>
+
+        {% assign sort_by = catalog.sort_by
+          | default: catalog.default_sort_by
+        %}
+
+        <select
+          id="CatalogSort-{{ section_id }}"
+          name="sort_by"
+        >
+          {% for option in catalog.sort_options %}
+            <option
+              value="{{ option.value | escape }}"
+              {% if option.value == sort_by %}
+                selected
+              {% endif %}
+            >
+              {{ option.name | escape }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
+
+    {% if catalog.filters.size > 0 %}
+      <h2 class="catalog-controls__heading">
+        {{ 'catalog.filters' | t }}
+      </h2>
+
+      {% for filter in catalog.filters %}
+        {% assign filter_index = forloop.index %}
+
+        <details
+          class="catalog-filter"
+          {% if forloop.first
+            or filter.active_values.size > 0
+            or filter.min_value.value != blank
+            or filter.max_value.value != blank
+          %}
+            open
+          {% endif %}
+        >
+          <summary>
+            {{ filter.label | escape }}
+            {% render 'icon', name: 'chevron-down' %}
+          </summary>
+
+          <div class="catalog-filter__content">
+            {% case filter.type %}
+              {% when 'boolean', 'list' %}
+                <ul class="catalog-filter__values" role="list">
+                  {% for value in filter.values %}
+                    <li>
+                      <label class="catalog-filter__option">
+                        <input
+                          type="checkbox"
+                          name="{{ value.param_name | escape }}"
+                          value="{{ value.value | escape }}"
+                          {% if value.active %}
+                            checked
+                          {% endif %}
+                          {% if value.count == 0 and value.active == false %}
+                            disabled
+                          {% endif %}
+                        >
+
+                        <span>{{ value.label | escape }}</span>
+
+                        <span class="catalog-filter__count">
+                          {{ value.count }}
+                        </span>
+                      </label>
+                    </li>
+                  {% endfor %}
+                </ul>
+
+              {% when 'price_range' %}
+                <div class="catalog-price-range">
+                  <label for="PriceMin-{{ section_id }}-{{ filter_index }}">
+                    {{ 'catalog.minimum_price' | t }}
+                  </label>
+
+                  <input
+                    id="PriceMin-{{ section_id }}-{{ filter_index }}"
+                    type="number"
+                    name="{{ filter.min_value.param_name | escape }}"
+                    min="0"
+                    step="any"
+                    max="{{ filter.range_max | divided_by: 100.0 }}"
+                    {% if filter.min_value.value != blank %}
+                      value="{{ filter.min_value.value | divided_by: 100.0 }}"
+                    {% endif %}
+                  >
+
+                  <label for="PriceMax-{{ section_id }}-{{ filter_index }}">
+                    {{ 'catalog.maximum_price' | t }}
+                  </label>
+
+                  <input
+                    id="PriceMax-{{ section_id }}-{{ filter_index }}"
+                    type="number"
+                    name="{{ filter.max_value.param_name | escape }}"
+                    min="0"
+                    step="any"
+                    max="{{ filter.range_max | divided_by: 100.0 }}"
+                    {% if filter.max_value.value != blank %}
+                      value="{{ filter.max_value.value | divided_by: 100.0 }}"
+                    {% endif %}
+                  >
+                </div>
+            {% endcase %}
+          </div>
+        </details>
+      {% endfor %}
+    {% endif %}
+
+    <div class="catalog-controls__actions">
+      <button type="submit">
+        {{ 'catalog.apply' | t }}
+      </button>
+
+      <a href="{{ reset_url | default: catalog_url | escape }}">
+        {{ 'catalog.reset' | t }}
+      </a>
+    </div>
+  </form>
+</aside>

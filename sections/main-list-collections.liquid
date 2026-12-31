@@ -1,0 +1,51 @@
+<section class="collection-directory">
+  <h1>{{ 'catalog.collections' | t }}</h1>
+
+  {% paginate collections by 24 %}
+    {% if collections.size > 0 %}
+      <ul class="collection-directory__grid" role="list">
+        {% for collection in collections %}
+          <li>
+            <a
+              class="collection-directory__card"
+              href="{{ collection.url | escape }}"
+            >
+              {% assign image = collection.image
+                | default: collection.products.first.featured_image
+              %}
+
+              {% if image != blank %}
+                {{
+                  image
+                  | image_url: width: 960
+                  | image_tag:
+                    widths: '240, 480, 720, 960',
+                    sizes: '(min-width: 64rem) 33vw, 90vw',
+                    loading: 'lazy',
+                    alt: '',
+                    class: 'collection-directory__image'
+                }}
+              {% endif %}
+
+              <div class="collection-directory__title">
+                <h2>{{ collection.title | escape }}</h2>
+                {% render 'icon', name: 'chevron-right' %}
+              </div>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+
+      {% render 'catalog-pagination', paginate: paginate %}
+    {% else %}
+      <p>{{ 'catalog.no_collections' | t }}</p>
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Collection directory",
+  "settings": []
+}
+{% endschema %}

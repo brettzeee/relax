@@ -1,0 +1,61 @@
+{% assign current_title = '' %}
+
+{% case request.page_type %}
+  {% when 'collection' %}
+    {% assign current_title = collection.title %}
+  {% when 'list-collections' %}
+    {% assign current_title = 'catalog.collections' | t %}
+  {% when 'product' %}
+    {% assign current_title = product.title %}
+  {% when 'page' %}
+    {% assign current_title = page.title %}
+  {% when 'search' %}
+    {% assign current_title = 'search.title' | t %}
+{% endcase %}
+
+{% if current_title != blank %}
+  <nav
+    class="breadcrumbs"
+    aria-label="{{ 'accessibility.breadcrumbs' | t }}"
+  >
+    <ol class="breadcrumbs__list" role="list">
+      <li>
+        <a href="{{ routes.root_url }}">
+          {{ 'navigation.home' | t }}
+        </a>
+      </li>
+
+      {% if request.page_type == 'collection'
+        or request.page_type == 'product'
+      %}
+        <li>
+          {% render 'icon', name: 'chevron-right' %}
+
+          <a href="{{ routes.collections_url }}">
+            {{ 'catalog.collections' | t }}
+          </a>
+        </li>
+      {% endif %}
+
+      {% if request.page_type == 'product'
+        and collection != blank
+      %}
+        <li>
+          {% render 'icon', name: 'chevron-right' %}
+
+          <a href="{{ collection.url | escape }}">
+            {{ collection.title | escape }}
+          </a>
+        </li>
+      {% endif %}
+
+      <li>
+        {% render 'icon', name: 'chevron-right' %}
+
+        <span aria-current="page">
+          {{ current_title | escape }}
+        </span>
+      </li>
+    </ol>
+  </nav>
+{% endif %}
