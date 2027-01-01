@@ -35,7 +35,8 @@ test('Cinema card provides responsive lazy-loaded images', () => {
   assert.match(card, /image_tag/);
   assert.match(card, /widths:/);
   assert.match(card, /sizes:/);
-  assert.match(card, /loading: 'lazy'/);
+  assert.match(card, /loading: image_loading/);
+  assert.match(card, /default: 'lazy'/);
 });
 
 test('Cinema card supports missing artwork', () => {
@@ -56,7 +57,7 @@ test('Cinema card uses native Shopify pricing', () => {
 
 test('Cinema card supports unavailable products', () => {
   assert.match(card, /unless film\.available/);
-  assert.match(card, /product\.sold_out/);
+  assert.match(card, /catalog\.sold_out/);
 });
 
 test('Cinema card does not embed third-party video players', () => {

@@ -61,5 +61,31 @@
         "default": false
       }
     ]
+  },
+  {
+    "name": "Catalog",
+    "settings": [
+      {
+        "type": "select",
+        "id": "catalog_card_style",
+        "label": "Product card presentation",
+        "options": [
+          {
+            "value": "standard",
+            "label": "Standard"
+          },
+          {
+            "value": "cinema",
+            "label": "Cinema"
+          },
+          {
+            "value": "automatic",
+            "label": "Automatic"
+          }
+        ],
+        "default": "standard",
+        "info": "Automatic uses Cinema cards for products assigned to the cinema template."
+      }
+    ]
   }
 ]

@@ -180,3 +180,32 @@ associated product page.
 
 Standard RELAX Discover product cards remain available
 for general merchandise.
+
+## Catalog Presentation
+
+RELAX provides three merchant-configurable catalog
+presentation modes under Theme settings > Catalog.
+
+| Mode | Behavior |
+| --- | --- |
+| Standard | Uses RELAX Discover product cards. |
+| Cinema | Uses cinematic cards for all catalog products. |
+| Automatic | Uses cinematic cards for products assigned to the cinema template. |
+
+Standard remains the theme default.
+
+Collection pages, full search results and product
+recommendations share the centralized product-card
+rendering interface.
+
+Non-product search results retain their existing
+presentation.
+
+Featured Film Collection sections always use cinematic
+cards regardless of the global catalog preference.
+
+Cinema card selection does not depend on legacy SKUs.
+
+Both card types use native Shopify currency formatting.
+No additional storefront runtime dependencies or video
+players are introduced by catalog presentation.

@@ -69,26 +69,35 @@
       {% paginate search.results by 24 %}
         <ul class="search-results-grid" role="list">
           {% for result in search.results %}
-            <li class="search-result-card">
-              <a href="{{ result.url | escape }}">
-                {% assign image = result.featured_image | default: result.image %}
+            {% if result.object_type == 'product' %}
+              <li>
+                {% render 'product-card',
+                  product: result,
+                  image_loading: 'lazy'
+                %}
+              </li>
+            {% else %}
+              <li class="search-result-card">
+                <a href="{{ result.url | escape }}">
+                  {% assign image = result.featured_image | default: result.image %}
 
-                {% if image != blank %}
-                  {{
-                    image
-                    | image_url: width: 720
-                    | image_tag:
-                      widths: '240, 360, 480, 720',
-                      sizes: '(min-width: 64rem) 320px, 90vw',
-                      loading: 'lazy',
-                      alt: '',
-                      class: 'search-result-card__image'
-                  }}
-                {% endif %}
+                  {% if image != blank %}
+                    {{
+                      image
+                      | image_url: width: 720
+                      | image_tag:
+                        widths: '240, 360, 480, 720',
+                        sizes: '(min-width: 64rem) 320px, 90vw',
+                        loading: 'lazy',
+                        alt: '',
+                        class: 'search-result-card__image'
+                    }}
+                  {% endif %}
 
-                <h2>{{ result.title | escape }}</h2>
-              </a>
-            </li>
+                  <h2>{{ result.title | escape }}</h2>
+                </a>
+              </li>
+            {% endif %}
           {% endfor %}
         </ul>
 

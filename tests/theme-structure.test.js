@@ -55,7 +55,7 @@ test('JSON templates reference existing sections', () => {
     .filter(file => file.endsWith('.json'));
 
   for (const file of templates) {
-    const data = JSON.parse(
+    const data = parseShopifyTemplateJson(
       readFileSync(join('templates', file), 'utf8')
     );
 
@@ -99,5 +99,42 @@ test('theme package has no storefront runtime dependencies', () => {
   assert.equal(
     Object.keys(pkg.dependencies ?? {}).length,
     0
+  );
+});
+
+
+// Shopify's theme editor may prepend a generated block comment.
+// Preserve strict JSON validation after removing that header.
+
+function parseShopifyTemplateJson(source) {
+  const json = String(source)
+    .replace(/^\uFEFF/, '')
+    .replace(/^\s*\/\*[\s\S]*?\*\/\s*/, '');
+
+  return JSON.parse(json);
+}
+
+test('template parser supports ordinary JSON', () => {
+  assert.deepEqual(
+    parseShopifyTemplateJson('{"sections": {}}'),
+    { sections: {} }
+  );
+});
+
+test('template parser supports Shopify-generated headers', () => {
+  assert.deepEqual(
+    parseShopifyTemplateJson(
+      '/* Shopify-generated configuration */\n{"sections": {}}'
+    ),
+    { sections: {} }
+  );
+});
+
+test('template parser still rejects malformed JSON', () => {
+  assert.throws(
+    () => parseShopifyTemplateJson(
+      '/* Shopify-generated configuration */\n{"sections": }'
+    ),
+    SyntaxError
   );
 });
