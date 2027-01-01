@@ -40,13 +40,15 @@
       type="module"
       src="{{ 'relax-cart.js' | asset_url }}"
     ></script>
-    {% if request.page_type == 'product' %}
-      {{ 'relax-cinema.css' | asset_url | stylesheet_tag }}
+    {{ 'relax-cinema.css' | asset_url | stylesheet_tag }}
+    {{ 'relax-cinema-hero.css' | asset_url | stylesheet_tag }}
 
-      <script
-        type="module"
-        src="{{ 'relax-cinema.js' | asset_url }}"
-      ></script>
+    <script
+      type="module"
+      src="{{ 'relax-cinema.js' | asset_url }}"
+    ></script>
+
+    {% if request.page_type == 'product' %}
       <script
         src="{{ 'relax-recommendations.js' | asset_url }}"
         defer

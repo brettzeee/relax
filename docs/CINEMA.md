@@ -209,3 +209,72 @@ Cinema card selection does not depend on legacy SKUs.
 Both card types use native Shopify currency formatting.
 No additional storefront runtime dependencies or video
 players are introduced by catalog presentation.
+
+## Cinematic Video Hero
+
+The Cinematic Video Hero is an optional merchant-configurable
+section available through the Shopify theme editor.
+
+### Media modes
+
+- Responsive static imagery.
+- Deferred YouTube playback.
+- Deferred Shopify-hosted video playback.
+
+### Merchant configuration
+
+- Desktop and mobile poster images.
+- Compact, medium, large and full viewport layouts.
+- Start, center and end content alignment.
+- Adjustable image overlay opacity.
+- Heading and rich text description.
+- Two configurable external or internal navigation links.
+- Optional customer-activated video playback.
+
+### Playback architecture
+
+The hero shares the existing relax-video-preview custom
+element used by product Cinema previews.
+
+Only one RELAX Cinema player may remain active at a time.
+
+YouTube embeds use the privacy-enhanced playback domain.
+
+Shopify-hosted video markup remains inside an inert template
+until playback is activated.
+
+Closing playback removes the player and restores the hero
+content and activation control.
+
+No third-party player libraries are required.
+
+### Performance
+
+Hero artwork uses responsive Shopify CDN images.
+
+The first template section receives eager image loading
+and high fetch priority. Later hero sections are lazy-loaded.
+
+Video playback remains customer initiated.
+
+Static imagery and navigation remain available when
+JavaScript is disabled.
+
+## Deferred Cinema Enhancements
+
+The initial Cinema release retains native YouTube controls
+and browser-provided native video controls.
+
+Advanced custom playback interfaces are deferred until
+Milestone 008.
+
+Any future YouTube customization must preserve required
+player functionality, branding and accessibility.
+
+Cinematic metadata overlays must remain optional.
+Product presentation must not assume a fixed number
+or structure of Shopify product variants.
+
+Existing merchant product variants and SKUs must be
+preserved unless an explicitly approved migration is
+performed.

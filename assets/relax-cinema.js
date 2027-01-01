@@ -1,6 +1,6 @@
 /**
  * RELAX Cinema
- * Deferred YouTube playback.
+ * Deferred YouTube and native video playback.
  * No external runtime libraries.
  */
 
@@ -34,13 +34,23 @@ if (typeof HTMLElement !== 'undefined') {
       this.playLink = this.querySelector('[data-video-play]');
       this.stopButton = this.querySelector('[data-video-stop]');
       this.stage = this.querySelector('[data-video-stage]');
+      this.content = this.querySelector('[data-video-content]');
+      this.fallbackLink = this.querySelector('[data-video-fallback]');
+
+      this.nativeTemplate = this.querySelector(
+        'template[data-video-native]'
+      );
+
+      this.nativeVideo = this.nativeTemplate
+        ?.content.querySelector('video');
+
       this.url = youtubeEmbedURL(this.dataset.videoId);
 
       if (
         !this.playLink ||
         !this.stopButton ||
         !this.stage ||
-        !this.url
+        (!this.url && !this.nativeVideo)
       ) {
         return;
       }
@@ -71,7 +81,10 @@ if (typeof HTMLElement !== 'undefined') {
       }, options);
 
       document.addEventListener('play', event => {
-        if (event.target instanceof HTMLVideoElement) {
+        if (
+          event.target instanceof HTMLVideoElement &&
+          event.target !== this.frame
+        ) {
           this.stop();
         }
       }, {
@@ -81,9 +94,13 @@ if (typeof HTMLElement !== 'undefined') {
     }
 
     play() {
-      if (this.frame || !this.url) return;
+      if (
+        this.frame ||
+        (!this.url && !this.nativeVideo)
+      ) {
+        return;
+      }
 
-      // Keep only one RELAX Cinema player active.
       document.querySelectorAll('relax-video-preview')
         .forEach(player => {
           if (player !== this) {
@@ -91,38 +108,83 @@ if (typeof HTMLElement !== 'undefined') {
           }
         });
 
-      // Pause any native product gallery videos.
       document.querySelectorAll('.product-gallery video')
         .forEach(video => video.pause());
 
-      const frame = document.createElement('iframe');
+      let frame;
 
-      frame.className = 'cinema-player__iframe';
-      frame.title = this.dataset.videoTitle;
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      if (this.nativeVideo) {
+        frame = this.nativeVideo.cloneNode(true);
+        frame.classList.add('cinema-player__native');
+        frame.setAttribute(
+          'aria-label',
+          this.dataset.videoTitle || ''
+        );
+      } else {
+        frame = document.createElement('iframe');
 
-      // No remote request occurs until the customer activates playback.
-      frame.src = this.url;
+        frame.className = 'cinema-player__iframe';
+        frame.title = this.dataset.videoTitle;
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+
+        // Only load the external player after customer activation.
+        frame.src = this.url;
+      }
 
       this.frame = frame;
-
       this.playLink.hidden = true;
       this.stopButton.hidden = false;
+
+      if (this.content) {
+        this.content.hidden = true;
+      }
+
+      if (this.fallbackLink) {
+        this.fallbackLink.hidden = false;
+      }
+
+      this.setAttribute('data-playing', '');
       this.stage.append(frame);
 
       frame.focus();
+
+      if (frame instanceof HTMLVideoElement) {
+        frame.play().catch(() => {
+          // Preserve native playback controls when autoplay is blocked.
+        });
+      }
     }
 
     stop(restoreFocus = false) {
       if (!this.frame) return;
+
+      if (this.frame instanceof HTMLVideoElement) {
+        this.frame.pause();
+        this.frame.removeAttribute('src');
+
+        this.frame.querySelectorAll('source')
+          .forEach(source => source.remove());
+
+        this.frame.load();
+      }
 
       this.frame.remove();
       this.frame = null;
 
       this.playLink.hidden = false;
       this.stopButton.hidden = true;
+
+      if (this.content) {
+        this.content.hidden = false;
+      }
+
+      if (this.fallbackLink) {
+        this.fallbackLink.hidden = true;
+      }
+
+      this.removeAttribute('data-playing');
 
       if (restoreFocus) {
         this.playLink.focus({ preventScroll: true });

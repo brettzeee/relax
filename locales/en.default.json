@@ -131,6 +131,7 @@
     "view_collection": "View collection",
     "choose_collection": "Choose a collection containing films.",
     "from_price": "From {{ price }}",
-    "minutes_short": "min"
+    "minutes_short": "min",
+    "hero_label": "Cinematic video presentation"
   }
 }

@@ -6,6 +6,55 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
+### Added
+
+- RELAX Cinema module.
+- Validated legacy first-variant SKU-to-YouTube compatibility.
+- Explicit product preview video metafield support.
+- Shopify external media support.
+- Deferred privacy-enhanced YouTube playback.
+- Shared native and external video playback architecture.
+- Single-active-player coordination.
+- Typed film specification components.
+- Dedicated Cinema product template.
+- Responsive cinematic product cards.
+- Merchant-configurable Featured Film Collection sections.
+- Standard, Cinema and Automatic catalog presentation modes.
+- Cinematic card integration across collections, search and recommendations.
+- Configurable Cinematic Video Hero sections.
+- Responsive desktop and mobile hero artwork.
+- Shopify-hosted video hero support.
+- English, Spanish and Arabic Cinema translations.
+- Cinema automated regression tests.
+
+### Improved
+
+- Product template presentation selection.
+- Responsive image loading and native currency formatting.
+- Theme editor JSON template validation.
+- Video playback focus restoration.
+- Reduced-motion-aware cinematic presentation.
+
+### Deferred
+
+- Custom RELAX playback controls.
+- Advanced theater mode.
+- Additional editorial content sections.
+- Optional film metadata overlays.
+- Final cinematic visual refinement.
+
+Deferred Cinema enhancements will be evaluated during
+Milestone 008 - Quality and Optimization.
+
+### Validation
+
+- Automated regression testing.
+- Shopify Theme Check validation.
+- Manual development storefront testing.
+- Existing product video playback regression testing.
+
 ## [0.4.0] - 2026-12-31
 
 ### Added

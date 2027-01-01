@@ -5,9 +5,9 @@
 - Project: RELAX
 - Author: Brett Zierath
 - Status: Pre-Alpha
-- Current Version: 0.4.0
+- Current Version: 0.5.0
 - Release Target: 1.0.0
-- Current Milestone: 005
+- Current Milestone: 006
 - Flagship Implementation: NatureRelaxation.com
 
 ## Milestone 000 - Discovery and Development Environment
@@ -143,19 +143,30 @@ Target: v0.4.0
 
 Target: v0.5.0
 
-- [ ] Define media metafield architecture
-- [ ] Implement legacy SKU compatibility
-- [ ] Implement deferred video loading
-- [ ] Implement responsive video facade
-- [ ] Implement cinematic product cards
-- [ ] Implement cinematic product templates
-- [ ] Implement media specification components
-- [ ] Implement configurable hero sections
-- [ ] Implement featured film collections
-- [ ] Implement editorial content sections
-- [ ] Implement theater mode
-- [ ] Validate video accessibility and performance
-- [ ] Validate actual video playback
+Status: Complete — core Cinema release
+
+- [x] Define media metafield architecture
+- [x] Implement legacy SKU compatibility
+- [x] Implement deferred video loading
+- [x] Implement responsive video facade
+- [x] Implement cinematic product cards
+- [x] Implement cinematic product templates
+- [x] Implement media specification components
+- [x] Implement configurable hero sections
+- [x] Implement featured film collections
+- [x] Implement configurable catalog presentation
+- [x] Implement native and YouTube hero playback
+- [x] Validate initial video playback and accessibility behavior
+- [x] Complete automated and manual release testing
+
+### Deferred to Milestone 008
+
+- [ ] Implement advanced theater mode
+- [ ] Implement additional editorial content sections
+- [ ] Evaluate custom RELAX video playback controls
+- [ ] Refine cinematic card presentation
+- [ ] Implement optional film metadata overlays
+- [ ] Evaluate supported YouTube player appearance customization
 
 ## Milestone 006 - RELAX Reviews and Support
 
@@ -211,6 +222,16 @@ Target: v0.9.0
 - [ ] Validate advanced wholesale quantity rules
 - [ ] Resolve release-blocking defects
 - [ ] Prepare release candidate
+
+### Cinema refinement backlog
+
+- [ ] Evaluate custom accessible video playback interface
+- [ ] Evaluate Coast and Tide player appearance integration
+- [ ] Implement advanced theater mode
+- [ ] Implement additional editorial content sections
+- [ ] Refine cinematic artwork and card presentation
+- [ ] Add optional duration and resolution metadata overlays
+- [ ] Validate playback customization against YouTube requirements
 
 ## Milestone 009 - Flagship Deployment
 
