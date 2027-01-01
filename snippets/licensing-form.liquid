@@ -1,6 +1,11 @@
 {% liquid
   assign form_id = 'LicensingForm-' | append: section_id
   assign use_cases = 'healthcare,hospitality,wellness,corporate,education,digital_signage,media_production,other' | split: ','
+  assign selected_application = licensing_application | default: '' | strip | downcase
+
+  unless use_cases contains selected_application
+    assign selected_application = ''
+  endunless
 %}
 
 {% form 'contact', id: form_id, class: 'licensing-form' %}
@@ -50,6 +55,20 @@
         type="hidden"
         name="contact[product_url]"
         value="{{ shop.url | append: licensing_product.url | escape }}"
+      >
+    {% endif %}
+
+    {% if licensing_page != blank %}
+      <input
+        type="hidden"
+        name="contact[landing_page]"
+        value="{{ licensing_page.title | escape }}"
+      >
+
+      <input
+        type="hidden"
+        name="contact[landing_page_url]"
+        value="{{ shop.url | append: licensing_page.url | escape }}"
       >
     {% endif %}
 
@@ -110,14 +129,25 @@
           name="contact[application]"
           required
         >
-          <option value="" disabled selected>
+          <option
+            value=""
+            disabled
+            {% if selected_application == blank %}
+              selected
+            {% endif %}
+          >
             {{ 'licensing.select_application' | t }}
           </option>
 
           {% for use_case in use_cases %}
             {% assign translation_key = 'licensing.use_cases.' | append: use_case %}
 
-            <option value="{{ use_case | escape }}">
+            <option
+              value="{{ use_case | escape }}"
+              {% if use_case == selected_application %}
+                selected
+              {% endif %}
+            >
               {{ translation_key | t }}
             </option>
           {% endfor %}

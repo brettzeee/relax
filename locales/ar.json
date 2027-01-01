@@ -158,6 +158,9 @@
     "commercial_heading": "الترخيص التجاري",
     "commercial_description": "هل ترغب في استخدام هذا المنتج في مشروع تجاري؟",
     "request_information": "طلب معلومات الترخيص",
-    "product_of_interest": "المنتج المطلوب"
+    "product_of_interest": "المنتج المطلوب",
+    "industries_heading": "القطاعات التي نخدمها",
+    "explore_industry": "اعرف المزيد عن تراخيص {{ industry }}",
+    "learn_more": "اعرف المزيد"
   }
 }

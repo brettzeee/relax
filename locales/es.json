@@ -158,6 +158,9 @@
     "commercial_heading": "Licencias comerciales",
     "commercial_description": "¿Te interesa utilizar este producto en un proyecto comercial?",
     "request_information": "Solicitar información sobre licencias",
-    "product_of_interest": "Producto de interés"
+    "product_of_interest": "Producto de interés",
+    "industries_heading": "Sectores a los que servimos",
+    "explore_industry": "Más información sobre licencias para {{ industry }}",
+    "learn_more": "Más información"
   }
 }

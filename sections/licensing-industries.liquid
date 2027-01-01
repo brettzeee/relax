@@ -1,0 +1,140 @@
+<section
+  class="licensing-industries"
+  aria-labelledby="LicensingIndustriesHeading-{{ section.id }}"
+>
+  <div class="licensing-industries__inner">
+    <header class="licensing-industries__header">
+      <h2 id="LicensingIndustriesHeading-{{ section.id }}">
+        {% if section.settings.heading != blank %}
+          {{ section.settings.heading | escape }}
+        {% else %}
+          {{ 'licensing.industries_heading' | t }}
+        {% endif %}
+      </h2>
+
+      {% if section.settings.description != blank %}
+        <div class="rte">
+          {{ section.settings.description }}
+        </div>
+      {% endif %}
+    </header>
+
+    <ul class="licensing-industries__grid" role="list">
+      {% for block in section.blocks %}
+        {% assign industry_title = block.settings.heading | default: block.settings.landing_page.title %}
+
+        <li
+          class="licensing-industry"
+          {{ block.shopify_attributes }}
+        >
+          {% if block.settings.image != blank %}
+            <div class="licensing-industry__media">
+              {{
+                block.settings.image
+                | image_url: width: 1200
+                | image_tag:
+                  widths: '320, 480, 640, 800, 960, 1200',
+                  sizes: '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 95vw',
+                  loading: 'lazy',
+                  alt: '',
+                  class: 'licensing-industry__image'
+              }}
+            </div>
+          {% endif %}
+
+          <div class="licensing-industry__content">
+            {% if industry_title != blank %}
+              <h3>{{ industry_title | escape }}</h3>
+            {% endif %}
+
+            {% if block.settings.description != blank %}
+              <p>{{ block.settings.description | escape }}</p>
+            {% endif %}
+
+            {% if block.settings.landing_page != blank and industry_title != blank %}
+              <a
+                class="licensing-industry__link"
+                href="{{ block.settings.landing_page.url | escape }}"
+                aria-label="{{ 'licensing.explore_industry' | t: industry: industry_title | escape }}"
+              >
+                {{ 'licensing.learn_more' | t }}
+              </a>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Licensing industries",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "industry",
+      "name": "Industry",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Industry image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Industry name"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "page",
+          "id": "landing_page",
+          "label": "Industry landing page"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Licensing industries",
+      "blocks": [
+        {
+          "type": "industry",
+          "settings": {
+            "heading": "Healthcare"
+          }
+        },
+        {
+          "type": "industry",
+          "settings": {
+            "heading": "Hospitality"
+          }
+        },
+        {
+          "type": "industry",
+          "settings": {
+            "heading": "Wellness"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

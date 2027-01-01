@@ -90,3 +90,43 @@ fulfillment or license issuance.
 
 General licensing inquiries remain available without
 product context.
+
+## Industry Landing Pages
+
+RELAX supports industry-specific licensing experiences
+using a shared licensing page template.
+
+The Licensing Industries section provides configurable
+industry cards containing artwork, descriptions and native
+Shopify page links.
+
+Each landing page may define the following optional metafield:
+
+- Namespace and key: relax.licensing_application
+- Resource: Page
+- Type: Single line text
+
+Supported values:
+
+- healthcare
+- hospitality
+- wellness
+- corporate
+- education
+- digital_signage
+- media_production
+- other
+
+A recognized metafield value preselects the corresponding
+application in the native licensing inquiry form.
+
+Customers may change the preselected application.
+
+Missing and unsupported values preserve the default
+application selector.
+
+Landing page titles and URLs are included in inquiry
+submissions to provide additional lead context.
+
+Industry-specific page content remains merchant managed.
+Separate JSON templates are not required for each industry.

@@ -45,7 +45,11 @@
         {{ 'licensing.inquiry_heading' | t }}
       </h2>
 
-      {% render 'licensing-form', section_id: section.id %}
+      {% render 'licensing-form',
+        section_id: section.id,
+        licensing_page: page,
+        licensing_application: page.metafields.relax.licensing_application.value
+      %}
     </div>
   </div>
 </section>
