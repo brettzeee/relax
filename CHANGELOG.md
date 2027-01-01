@@ -6,6 +6,50 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
+### Added
+
+- Native Shopify product page architecture.
+- Responsive product gallery and slideshow.
+- Product thumbnails and multimedia rendering.
+- Contextual server-rendered variant selection.
+- Product pricing and availability components.
+- Native product purchase forms.
+- Dedicated shopping cart page.
+- Accessible AJAX shopping cart drawer.
+- Synchronized cart counters and asynchronous quantity updates.
+- Native Shopify discount and checkout presentation.
+- Merchant-configurable accelerated checkout support.
+- Physical and non-shipping product presentation.
+- Deferred Shopify product recommendations.
+- Shopify product app block support.
+- Standardized development catalog and metafield fixtures.
+- Updated Commerce architecture and development documentation.
+
+### Improved
+
+- Keyboard navigation and focus management.
+- Reduced-motion support.
+- Coast and Tide cart styling.
+- Native purchasing fallbacks.
+- Currency formatting through Shopify.
+- English, Spanish and Arabic Commerce translations.
+
+### Validation
+
+- 169 automated tests passed during development.
+- Manual development-store testing completed successfully.
+
+### Deferred Integration Validation
+
+- Actual video playback.
+- Live accelerated payment processing.
+- Installed app behavior.
+- Advanced wholesale quantity rules.
+- Digital and physical fulfillment.
+- Live international localization and currency validation.
+
 ## [0.3.0] - 2026-12-31
 
 ### Added

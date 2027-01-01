@@ -1,0 +1,46 @@
+{% assign media_alt = media.alt | default: product_title %}
+
+<div class="product-media">
+  {% case media.media_type %}
+    {% when 'image' %}
+      {{
+        media.preview_image
+        | image_url: width: 1600
+        | image_tag:
+          widths: '360, 480, 720, 960, 1280, 1600',
+          sizes: '(min-width: 64rem) 55vw, 95vw',
+          loading: image_loading,
+          alt: media_alt,
+          class: 'product-media__image'
+      }}
+
+    {% when 'video' %}
+      {{
+        media
+        | video_tag:
+          controls: true,
+          autoplay: false,
+          preload: 'none',
+          image_size: '960x',
+          class: 'product-media__video'
+      }}
+
+    {% else %}
+      {% if media.preview_image != blank %}
+        {{
+          media.preview_image
+          | image_url: width: 1280
+          | image_tag:
+            widths: '360, 480, 720, 960, 1280',
+            sizes: '(min-width: 64rem) 55vw, 95vw',
+            loading: image_loading,
+            alt: media_alt,
+            class: 'product-media__image'
+        }}
+      {% endif %}
+
+      <span class="product-media__preview-label">
+        {{ 'product.media_preview' | t }}
+      </span>
+  {% endcase %}
+</div>

@@ -4,7 +4,9 @@
 
 - Project: RELAX
 - Author: Brett Zierath
-- Architecture Version: 0.1
+- Architecture Version: 0.2
+- Current Theme Baseline: 0.3.0
+- Active Development Milestone: 004 - RELAX Commerce
 - Status: Pre-Alpha
 - Target Release: 1.0.0
 
@@ -435,23 +437,23 @@ Avoid unnecessary CSS frameworks.
 
 ## 13. Appearance Architecture
 
-RELAX defines three appearance preferences:
+RELAX defines two branded appearance preferences:
 
-- Light.
-- Dark.
-- System.
+- Coast: Light, beach-inspired appearance.
+- Tide: Dark, cinematic ocean-inspired appearance.
 
-The merchant defines default appearance settings.
+The merchant defines the default appearance.
 
 The customer's explicit preference may override
 the merchant default.
 
-The system preference follows the operating
-system appearance preference.
+The preference persists across storefront visits
+where browser storage is available.
 
-Coast is the default light palette.
+Coast is the fallback appearance if a valid
+merchant or visitor preference is unavailable.
 
-Tide is the default dark palette.
+The previous System preference has been retired.
 
 Appearance preferences contain no sensitive
 information and may be stored in browser storage.
@@ -467,19 +469,26 @@ independently maintained components.
 Web Components may be used where suitable for
 interactive storefront functionality.
 
-Planned interactive components include:
+Implemented storefront components include:
 
 - Navigation drawer.
 - Mega menu.
 - Predictive search.
-- Product variant selector.
-- Product form.
-- Cart drawer.
-- Collection filters.
-- Video facade.
 - Appearance toggle.
 - Accessible dialog.
+- Native URL-based collection and search filters.
+
+Planned interactive components include:
+
+- Contextual product option selector.
+- Product form enhancements.
+- Cart drawer.
+- Cart quantity management.
+- Video facade.
 - Licensing form.
+
+Optional AJAX catalog filtering remains deferred.
+Native form-based filtering remains functional.
 
 The JavaScript architecture must account for
 Shopify theme editor section replacement.
@@ -528,6 +537,43 @@ commerce calculations.
 
 Use native Shopify forms, locale-aware routes
 and supported storefront APIs.
+
+Commerce uses server-rendered product and variant
+context as its authoritative presentation state.
+
+Product option selection should use contextual
+Shopify product option values and granular option
+selection URLs where appropriate.
+
+Do not depend on serializing every product variant
+into the initial page.
+
+Variant-dependent pricing, availability and media
+must remain synchronized with the resolved variant.
+
+Native product forms provide the essential
+purchase fallback.
+
+AJAX additions and cart updates are progressive
+enhancements using Shopify's supported Cart API.
+
+Cart operations must preserve distinct line items,
+including differences in properties and selling plans.
+
+Prevent accidental duplicate submissions and avoid
+blindly retrying uncertain cart mutation requests.
+
+The cart drawer and full cart page must display
+authoritative Shopify cart data.
+
+Accelerated checkout is merchant-configurable and
+uses Shopify-provided checkout functionality.
+
+Digital and physical products share the same
+purchase architecture.
+
+The detailed implementation and acceptance criteria
+are maintained in docs/COMMERCE.md.
 
 ## 17. Media Data Architecture
 
@@ -772,6 +818,19 @@ Main is the stable development branch.
 
 Use feature branches for substantial changes.
 
+Beginning with Milestone 003, changes are reviewed
+through GitHub pull requests before merging into main.
+
+Successful continuous integration and documented
+manual validation are required for milestone releases.
+
+Merge commits preserve feature branch history.
+
+Store-specific development configuration must be
+reviewed separately from reusable theme source.
+
+Annotated Git tags identify completed releases.
+
 Commit messages should follow Conventional
 Commits where practical.
 
@@ -829,3 +888,64 @@ Potential post-launch enhancements include:
 
 Future features must not introduce mandatory
 production infrastructure into RELAX Core.
+
+## RELAX Commerce v0.4.0 — Implementation Notes
+
+### Product Architecture
+
+RELAX uses native Shopify product forms and contextual
+variant selection through server-rendered product sections.
+
+Product gallery enhancements support native product media,
+responsive thumbnails, slideshow navigation, keyboard
+controls and reduced-motion preferences.
+
+Purchasing controls prevent stale variant submissions during
+pending product selection updates.
+
+### Cart Architecture
+
+Shopify remains the authoritative source of cart state,
+inventory, pricing, discounts and checkout behavior.
+
+The native cart page provides non-JavaScript purchasing
+functionality.
+
+The asynchronous cart drawer uses native HTML dialog behavior,
+Shopify AJAX cart endpoints and bundled section rendering.
+
+Cart mutations are not automatically retried after ambiguous
+failures. RELAX reconciles state through read-only section
+requests or falls back to the native cart page.
+
+The drawer and dedicated cart page share reusable Liquid
+line item and summary components.
+
+### Recommendations
+
+Product recommendations use Shopify's native recommendations
+API and deferred section rendering.
+
+Existing Discover product cards are reused.
+
+### Checkout and Extensions
+
+Accelerated checkout is merchant-configurable and disabled
+by default.
+
+Product delivery presentation uses native variant shipping
+requirements.
+
+Shopify app blocks are supported by the product section.
+App blocks remain outside the dynamically replaced product
+component.
+
+Actual payment processing, installed-app behavior, wholesale
+quantity rules and digital fulfillment require additional
+integration validation.
+
+### Runtime Dependencies
+
+RELAX continues to have no third-party storefront runtime
+dependencies. All theme-owned behavior uses Liquid, HTML,
+CSS and vanilla JavaScript.

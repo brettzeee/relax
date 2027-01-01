@@ -1,0 +1,113 @@
+{% assign featured_media = current_variant.featured_media
+  | default: product.featured_media
+  | default: product.media.first
+%}
+
+{% if product.media.size > 0 %}
+  <relax-product-gallery
+    class="product-gallery product-gallery--{{ media_ratio }}"
+    role="region"
+    aria-label="{{ 'product.media_gallery' | t }}"
+  >
+    <div class="product-gallery__stage">
+      <ul
+        id="ProductGalleryTrack-{{ section_id }}"
+        class="product-gallery__track"
+        data-gallery-track
+        role="list"
+        tabindex="0"
+        aria-label="{{ 'product.media_gallery' | t }}"
+      >
+        {% if featured_media != blank %}
+          <li
+            id="ProductMedia-{{ section_id }}-{{ featured_media.id }}"
+            class="product-gallery__item"
+            data-media-id="{{ featured_media.id }}"
+          >
+            {% render 'product-media',
+              media: featured_media,
+              product_title: product.title,
+              image_loading: 'eager'
+            %}
+          </li>
+        {% endif %}
+
+        {% for media in product.media %}
+          {% unless media.id == featured_media.id %}
+            <li
+              id="ProductMedia-{{ section_id }}-{{ media.id }}"
+              class="product-gallery__item"
+              data-media-id="{{ media.id }}"
+            >
+              {% render 'product-media',
+                media: media,
+                product_title: product.title,
+                image_loading: 'lazy'
+              %}
+            </li>
+          {% endunless %}
+        {% endfor %}
+      </ul>
+
+      {% if product.media.size > 1 %}
+        <div class="product-gallery__controls" data-gallery-controls hidden>
+          <button
+            type="button"
+            class="product-gallery__arrow product-gallery__arrow--previous"
+            aria-label="{{ 'product.previous_media' | t }}"
+            aria-controls="ProductGalleryTrack-{{ section_id }}"
+            data-gallery-previous
+          >
+            {% render 'icon', name: 'chevron-left' %}
+          </button>
+
+          <span
+            class="product-gallery__counter"
+            data-gallery-counter
+            role="status"
+          >
+            1 / {{ product.media.size }}
+          </span>
+
+          <button
+            type="button"
+            class="product-gallery__arrow product-gallery__arrow--next"
+            aria-label="{{ 'product.next_media' | t }}"
+            aria-controls="ProductGalleryTrack-{{ section_id }}"
+            data-gallery-next
+          >
+            {% render 'icon', name: 'chevron-right' %}
+          </button>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if product.media.size > 1 %}
+      <ul class="product-gallery__thumbnails" role="list">
+        {% assign position = 1 %}
+
+        {% if featured_media != blank %}
+          {% render 'product-media-thumbnail',
+            media: featured_media,
+            section_id: section_id,
+            position: position
+          %}
+
+          {% assign position = position | plus: 1 %}
+        {% endif %}
+
+        {% for media in product.media %}
+          {% unless media.id == featured_media.id %}
+            {% render 'product-media-thumbnail',
+              media: media,
+              section_id: section_id,
+              position: position
+            %}
+
+            {% assign position = position | plus: 1 %}
+          {% endunless %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </relax-product-gallery>
+{% endif %}

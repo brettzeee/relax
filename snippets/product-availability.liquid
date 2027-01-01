@@ -1,0 +1,19 @@
+<div
+  class="product-availability"
+  data-product-availability
+>
+  {% if variant == blank %}
+    <span class="product-availability__unavailable">
+      {{ 'product.unavailable' | t }}
+    </span>
+  {% elsif variant.available %}
+    <span class="product-availability__available">
+      {% render 'icon', name: 'check' %}
+      {{ 'product.available' | t }}
+    </span>
+  {% else %}
+    <span class="product-availability__unavailable">
+      {{ 'product.sold_out' | t }}
+    </span>
+  {% endif %}
+</div>

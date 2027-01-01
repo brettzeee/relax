@@ -1,0 +1,30 @@
+<li>
+  <a
+    class="product-gallery__thumbnail"
+    href="#ProductMedia-{{ section_id }}-{{ media.id }}"
+    aria-label="{{ 'product.view_media' | t }} {{ position }}"
+    data-gallery-thumbnail
+    data-media-id="{{ media.id }}"
+  >
+    {% if media.preview_image != blank %}
+      {{
+        media.preview_image
+        | image_url: width: 160
+        | image_tag:
+          loading: 'lazy',
+          alt: '',
+          class: 'product-gallery__thumbnail-image'
+      }}
+    {% else %}
+      {{ position }}
+    {% endif %}
+
+    {% if media.media_type == 'video'
+      or media.media_type == 'external_video'
+    %}
+      <span class="product-gallery__thumbnail-icon">
+        {% render 'icon', name: 'play' %}
+      </span>
+    {% endif %}
+  </a>
+</li>

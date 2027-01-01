@@ -18,6 +18,8 @@
     {% render 'typography' %}
     {{ 'relax-core.css' | asset_url | stylesheet_tag }}
     {{ 'relax-discover.css' | asset_url | stylesheet_tag }}
+    {{ 'relax-commerce.css' | asset_url | stylesheet_tag }}
+    {{ 'relax-cart.css' | asset_url | stylesheet_tag }}
 
     <script
       type="module"
@@ -33,6 +35,20 @@
       src="{{ 'relax-search.js' | asset_url }}"
       defer
     ></script>
+    <script
+      type="module"
+      src="{{ 'relax-cart.js' | asset_url }}"
+    ></script>
+    {% if request.page_type == 'product' %}
+      <script
+        src="{{ 'relax-recommendations.js' | asset_url }}"
+        defer
+      ></script>
+      <script
+        src="{{ 'relax-product.js' | asset_url }}"
+        defer
+      ></script>
+    {% endif %}
   </head>
 
   <body>
@@ -48,5 +64,6 @@
     </main>
 
     {% sections 'footer-group' %}
+    {% section 'cart-drawer' %}
   </body>
 </html>

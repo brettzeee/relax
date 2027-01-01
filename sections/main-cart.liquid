@@ -1,0 +1,73 @@
+<section
+  class="cart-page"
+  data-cart-section
+  data-section-id="{{ section.id }}"
+>
+  <h1>{{ 'cart.title' | t }}</h1>
+
+  {% if cart.item_count == 0 %}
+    <div class="cart-empty">
+      <h2>{{ 'cart.empty' | t }}</h2>
+
+      <a
+        class="cart-button cart-button--primary"
+        href="{{ routes.all_products_collection_url }}"
+      >
+        {{ 'cart.continue_shopping' | t }}
+      </a>
+    </div>
+  {% else %}
+    <form
+      action="{{ routes.cart_url }}"
+      method="post"
+      class="cart-form"
+      data-cart-form
+    >
+      <div class="cart-layout">
+        <div class="cart-content">
+          <ul class="cart-items" role="list">
+            {% for item in cart.items %}
+              {% render 'cart-item',
+                item: item,
+                index: forloop.index,
+                context: section.id
+              %}
+            {% endfor %}
+          </ul>
+
+          <div class="cart-content__actions">
+            <button
+              type="submit"
+              name="update"
+              class="cart-button"
+            >
+              {{ 'cart.update' | t }}
+            </button>
+
+            <a href="{{ routes.all_products_collection_url }}">
+              {{ 'cart.continue_shopping' | t }}
+            </a>
+          </div>
+        </div>
+
+        {% render 'cart-summary',
+          show_accelerated_checkout: section.settings.show_accelerated_checkout
+        %}
+      </div>
+    </form>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_accelerated_checkout",
+      "label": "Show accelerated checkout",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

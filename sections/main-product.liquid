@@ -1,26 +1,135 @@
-<section class="page-content">
-  <h1>{{ product.title | escape }}</h1>
+{% assign current_variant = product.selected_or_first_available_variant %}
 
-  {% assign current_variant = product.selected_or_first_available_variant %}
+<relax-product
+  class="product-page"
+  data-product-section
+  data-product-url="{{ product.url }}"
+  data-section-id="{{ section.id }}"
+>
+  <div class="product-layout{% if product.media.size > 0 %} product-layout--has-media{% endif %}">
+    {% render 'product-gallery',
+      product: product,
+      current_variant: current_variant,
+      section_id: section.id,
+      media_ratio: section.settings.media_ratio
+    %}
 
-  <div class="product-price">
-    {% if current_variant != blank %}
-      {% render 'money', amount: current_variant.price %}
-    {% else %}
-      {% render 'money', amount: product.price %}
-    {% endif %}
-  </div>
+    <div class="product-information" data-product-information>
+      {% if section.settings.show_vendor and product.vendor != blank %}
+        <p class="product-vendor">
+          {{ product.vendor | escape }}
+        </p>
+      {% endif %}
 
-  {% if product.description != blank %}
-    <div class="rte">
-      {{ product.description }}
+      <h1 class="product-title">
+        {{ product.title | escape }}
+      </h1>
+
+      {% render 'product-price', variant: current_variant %}
+
+      {% render 'product-availability', variant: current_variant %}
+
+      {% if section.settings.show_delivery_information and current_variant != blank %}
+        <p class="product-delivery">
+          {% if current_variant.requires_shipping %}
+            {{ 'product.shipping_required' | t }}
+          {% else %}
+            {{ 'product.no_shipping_required' | t }}
+          {% endif %}
+        </p>
+      {% endif %}
+
+      {% render 'variant-picker', product: product %}
+
+      <p
+        class="product-selection-status"
+        data-variant-status
+        data-loading-message="{{ 'product.updating' | t | escape }}"
+        data-updated-message="{{ 'product.options_updated' | t | escape }}"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      {% render 'product-form',
+        product: product,
+        variant: current_variant,
+        section_id: section.id,
+        show_accelerated_checkout: section.settings.show_accelerated_checkout
+      %}
+
+      {% if section.settings.show_description and product.description != blank %}
+        <div class="product-description rte">
+          {{ product.description }}
+        </div>
+      {% endif %}
     </div>
-  {% endif %}
-</section>
+  </div>
+</relax-product>
+
+{% if section.blocks.size > 0 %}
+  <div class="product-app-blocks">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when '@app' %}
+          {% render block %}
+      {% endcase %}
+    {% endfor %}
+  </div>
+{% endif %}
 
 {% schema %}
 {
   "name": "Product",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show product description",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Media aspect ratio",
+      "options": [
+        {
+          "value": "natural",
+          "label": "Natural"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_accelerated_checkout",
+      "label": "Show accelerated checkout",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_delivery_information",
+      "label": "Show delivery information",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
 }
 {% endschema %}
