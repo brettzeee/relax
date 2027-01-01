@@ -332,6 +332,9 @@ class RelaxProduct extends HTMLElement {
     const variantField = this.querySelector('[data-variant-id]');
     const status = this.querySelector('[data-variant-status]');
 
+    this.querySelector('[data-accelerated-checkout]')
+      ?.setAttribute('inert', '');
+
     const selection = {
       position: selectedLink.dataset.optionPosition,
       value: selectedLink.dataset.optionValueId

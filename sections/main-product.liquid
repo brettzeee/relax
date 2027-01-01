@@ -29,6 +29,16 @@
 
       {% render 'product-availability', variant: current_variant %}
 
+      {% if section.settings.show_delivery_information and current_variant != blank %}
+        <p class="product-delivery">
+          {% if current_variant.requires_shipping %}
+            {{ 'product.shipping_required' | t }}
+          {% else %}
+            {{ 'product.no_shipping_required' | t }}
+          {% endif %}
+        </p>
+      {% endif %}
+
       {% render 'variant-picker', product: product %}
 
       <p
@@ -43,7 +53,8 @@
       {% render 'product-form',
         product: product,
         variant: current_variant,
-        section_id: section.id
+        section_id: section.id,
+        show_accelerated_checkout: section.settings.show_accelerated_checkout
       %}
 
       {% if section.settings.show_description and product.description != blank %}
@@ -54,6 +65,17 @@
     </div>
   </div>
 </relax-product>
+
+{% if section.blocks.size > 0 %}
+  <div class="product-app-blocks">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when '@app' %}
+          {% render block %}
+      {% endcase %}
+    {% endfor %}
+  </div>
+{% endif %}
 
 {% schema %}
 {
@@ -90,6 +112,23 @@
         }
       ],
       "default": "landscape"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_accelerated_checkout",
+      "label": "Show accelerated checkout",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_delivery_information",
+      "label": "Show delivery information",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
     }
   ]
 }

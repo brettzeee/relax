@@ -89,7 +89,10 @@
     "add_to_cart": "Add to cart",
     "updating": "Updating product options...",
     "options_updated": "Product options updated.",
-    "purchase_options_unavailable": "Purchase options are currently unavailable."
+    "purchase_options_unavailable": "Purchase options are currently unavailable.",
+    "recommendations": "You may also like",
+    "shipping_required": "Shipping required",
+    "no_shipping_required": "No shipping required"
   },
   "cart": {
     "title": "Shopping cart",

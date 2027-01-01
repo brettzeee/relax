@@ -89,7 +89,10 @@
     "add_to_cart": "Añadir al carrito",
     "updating": "Actualizando opciones del producto...",
     "options_updated": "Opciones del producto actualizadas.",
-    "purchase_options_unavailable": "Las opciones de compra no están disponibles."
+    "purchase_options_unavailable": "Las opciones de compra no están disponibles.",
+    "recommendations": "También te puede gustar",
+    "shipping_required": "Requiere envío",
+    "no_shipping_required": "No requiere envío"
   },
   "cart": {
     "title": "Carrito de compras",

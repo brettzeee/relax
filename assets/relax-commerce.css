@@ -459,3 +459,64 @@ relax-product {
 .product-form__errors {
   color: var(--color-error);
 }
+
+/* RELAX Commerce — Product recommendations */
+
+.product-recommendations {
+  display: block;
+  min-block-size: 1px;
+}
+
+.product-recommendations[hidden] {
+  display: none;
+}
+
+.product-recommendations [data-recommendation-content] {
+  max-inline-size: var(--container-standard);
+  margin-inline: auto;
+  padding: var(--section-spacing) var(--page-gutter);
+}
+
+.product-recommendations__heading {
+  margin-block: 0 var(--space-6);
+  font-size: var(--heading-2);
+}
+
+.product-recommendations__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 64rem) {
+  .product-recommendations__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+/* Delivery information */
+
+.product-delivery {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-block: var(--space-3);
+}
+
+/* Accelerated checkout */
+
+.product-accelerated-checkout,
+.cart-accelerated-checkout {
+  margin-block-start: var(--space-3);
+}
+
+/* Shopify app extension blocks */
+
+.product-app-blocks {
+  max-inline-size: var(--container-standard);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}

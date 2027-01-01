@@ -67,4 +67,12 @@
   >
     {{ button_label }}
   </button>
+  {% if can_purchase and show_accelerated_checkout %}
+    <div
+      class="product-accelerated-checkout"
+      data-accelerated-checkout
+    >
+      {{ form | payment_button }}
+    </div>
+  {% endif %}
 {% endform %}

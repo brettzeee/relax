@@ -325,7 +325,7 @@ function initializeCart() {
       variant.disabled ||
       !variant.value ||
       !form.checkValidity() ||
-      (event.submitter && event.submitter !== button)
+      event.submitter !== button
     ) {
       return;
     }

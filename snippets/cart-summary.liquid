@@ -29,4 +29,10 @@
   >
     {{ 'cart.checkout' | t }}
   </button>
+
+  {% if show_accelerated_checkout and additional_checkout_buttons %}
+    <div class="cart-accelerated-checkout">
+      {{ content_for_additional_checkout_buttons }}
+    </div>
+  {% endif %}
 </div>

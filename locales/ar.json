@@ -89,7 +89,10 @@
     "add_to_cart": "أضف إلى السلة",
     "updating": "جارٍ تحديث خيارات المنتج...",
     "options_updated": "تم تحديث خيارات المنتج.",
-    "purchase_options_unavailable": "خيارات الشراء غير متاحة حالياً."
+    "purchase_options_unavailable": "خيارات الشراء غير متاحة حالياً.",
+    "recommendations": "قد يعجبك أيضًا",
+    "shipping_required": "يتطلب الشحن",
+    "no_shipping_required": "لا يتطلب الشحن"
   },
   "cart": {
     "title": "سلة التسوق",

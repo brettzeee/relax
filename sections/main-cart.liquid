@@ -50,7 +50,9 @@
           </div>
         </div>
 
-        {% render 'cart-summary' %}
+        {% render 'cart-summary',
+          show_accelerated_checkout: section.settings.show_accelerated_checkout
+        %}
       </div>
     </form>
   {% endif %}
@@ -59,6 +61,13 @@
 {% schema %}
 {
   "name": "Cart",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_accelerated_checkout",
+      "label": "Show accelerated checkout",
+      "default": false
+    }
+  ]
 }
 {% endschema %}
