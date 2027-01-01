@@ -1,0 +1,172 @@
+{% liquid
+  assign preview_url = product.metafields.relax.preview_video.value
+  assign first_variant = product.variants.first
+
+  assign video_id = ''
+  assign video_source = ''
+  assign video_poster = blank
+%}
+
+{% if preview_url != blank %}
+  {% capture video_id %}
+    {% render 'cinema-youtube-id',
+      source_value: preview_url,
+      allow_raw_id: false
+    %}
+  {% endcapture %}
+
+  {% assign video_id = video_id | strip %}
+
+  {% if video_id != blank %}
+    {% assign video_source = 'metafield' %}
+  {% endif %}
+{% else %}
+  {% for media in product.media %}
+    {% if media.media_type == 'external_video' and media.host == 'youtube' %}
+      {% capture video_id %}
+        {% render 'cinema-youtube-id',
+          source_value: media.external_id,
+          allow_raw_id: true
+        %}
+      {% endcapture %}
+
+      {% assign video_id = video_id | strip %}
+
+      {% if video_id != blank %}
+        {% assign video_source = 'shopify-media' %}
+        {% assign video_poster = media.preview_image %}
+        {% break %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  {% if video_id == blank and section.settings.enable_legacy_sku_video %}
+    {% capture video_id %}
+      {% render 'cinema-youtube-id',
+        source_value: first_variant.sku,
+        allow_raw_id: true
+      %}
+    {% endcapture %}
+
+    {% assign video_id = video_id | strip %}
+
+    {% if video_id != blank %}
+      {% assign video_source = 'legacy-sku' %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% if video_id != blank %}
+  {% assign custom_poster = product.metafields.relax.preview_poster.value.preview_image %}
+
+  {% assign poster = custom_poster
+    | default: video_poster
+    | default: product.featured_image
+  %}
+
+  <section
+    class="cinema-preview cinema-preview--{{ section.settings.presentation | default: 'standard' }}"
+    aria-labelledby="CinemaHeading-{{ section.id }}"
+    data-video-source="{{ video_source }}"
+  >
+    <h2
+      id="CinemaHeading-{{ section.id }}"
+      class="cinema-preview__heading"
+    >
+      {{ 'cinema.film_preview' | t }}
+    </h2>
+
+    <relax-video-preview
+      class="cinema-player"
+      data-video-id="{{ video_id | escape }}"
+      data-video-title="{{ product.title | escape }}"
+    >
+      <div class="cinema-player__stage" data-video-stage>
+        <a
+          class="cinema-player__facade"
+          href="https://www.youtube.com/watch?v={{ video_id | escape }}"
+          data-video-play
+          aria-label="{{ 'cinema.play_preview' | t | escape }}: {{ product.title | escape }}"
+        >
+          {% if poster != blank %}
+            {{
+              poster
+              | image_url: width: 1920
+              | image_tag:
+                widths: '480, 720, 960, 1280, 1600, 1920',
+                sizes: '100vw',
+                loading: 'eager',
+                alt: '',
+                class: 'cinema-player__poster'
+            }}
+          {% endif %}
+
+          <span class="cinema-player__play">
+            {% render 'icon', name: 'play' %}
+          </span>
+
+          <span class="cinema-player__label">
+            {{ 'cinema.play_preview' | t }}
+          </span>
+        </a>
+      </div>
+
+      <div class="cinema-player__actions">
+        <button
+          type="button"
+          data-video-stop
+          hidden
+        >
+          {{ 'cinema.close_player' | t }}
+        </button>
+
+        <a
+          href="https://www.youtube.com/watch?v={{ video_id | escape }}"
+        >
+          {{ 'cinema.watch_on_youtube' | t }}
+        </a>
+      </div>
+    </relax-video-preview>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Cinema preview",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_legacy_sku_video",
+      "label": "Use first variant SKU as YouTube ID",
+      "info": "Enable only for catalogs that store YouTube video IDs in the first variant SKU.",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "presentation",
+      "label": "Video presentation",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "wide",
+          "label": "Wide cinematic"
+        }
+      ],
+      "default": "standard"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cinema preview"
+    }
+  ]
+}
+{% endschema %}

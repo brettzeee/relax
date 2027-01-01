@@ -1,0 +1,222 @@
+/* RELAX Cinema — Cinematic video hero */
+
+.cinema-hero {
+  --cinema-hero-height: clamp(30rem, 75svh, 65rem);
+  --cinema-hero-overlay: 0.35;
+}
+
+.cinema-hero--compact {
+  --cinema-hero-height: clamp(20rem, 40svh, 30rem);
+}
+
+.cinema-hero--medium {
+  --cinema-hero-height: clamp(24rem, 55svh, 45rem);
+}
+
+.cinema-hero--viewport {
+  --cinema-hero-height: 100svh;
+}
+
+.cinema-hero__player {
+  display: block;
+}
+
+.cinema-hero__stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-block-size: var(--cinema-hero-height);
+  overflow: hidden;
+  background: #091820;
+  color: #fff;
+}
+
+.cinema-hero__artwork,
+.cinema-hero__image,
+.cinema-hero__overlay {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.cinema-hero__image {
+  display: block;
+  object-fit: cover;
+}
+
+.cinema-hero__overlay {
+  background: rgb(0 0 0 / var(--cinema-hero-overlay));
+  pointer-events: none;
+}
+
+.cinema-hero__content {
+  position: relative;
+  z-index: 1;
+  inline-size: fit-content;
+  max-inline-size: min(100%, 52rem);
+  margin: clamp(1rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: rgb(5 18 26 / 82%);
+  border-radius: var(--radius-lg, 1rem);
+}
+
+.cinema-hero--start .cinema-hero__content {
+  justify-self: start;
+  text-align: start;
+}
+
+.cinema-hero--center .cinema-hero__content {
+  justify-self: center;
+  text-align: center;
+}
+
+.cinema-hero--end .cinema-hero__content {
+  justify-self: end;
+  text-align: end;
+}
+
+.cinema-hero__heading {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.cinema-hero__description {
+  margin-block-start: 1rem;
+  color: #fff;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.cinema-hero__description a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.cinema-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 1.75rem;
+}
+
+.cinema-hero__actions:empty {
+  display: none;
+}
+
+.cinema-hero--center .cinema-hero__actions {
+  justify-content: center;
+}
+
+.cinema-hero--end .cinema-hero__actions {
+  justify-content: flex-end;
+}
+
+.cinema-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: var(--touch-target, 44px);
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #fff;
+  border-radius: var(--radius-sm, 0.375rem);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cinema-hero__button--primary {
+  background: #fff;
+  color: #091820;
+}
+
+.cinema-hero__button--secondary,
+.cinema-hero__button--play {
+  background: rgb(0 0 0 / 35%);
+}
+
+.cinema-hero__button svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.cinema-hero__button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cinema-hero__stage :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.cinema-hero__stage .cinema-player__iframe,
+.cinema-player__native {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  background: #000;
+  border: 0;
+}
+
+.cinema-hero__player-actions {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem var(--page-gutter, 1rem);
+}
+
+.cinema-hero__player[data-playing] .cinema-hero__player-actions {
+  display: flex;
+}
+
+.cinema-hero__player-actions button {
+  min-block-size: var(--touch-target, 44px);
+  padding-inline: 1rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+}
+
+.cinema-hero__content[hidden],
+.cinema-hero__button[hidden],
+.cinema-hero__player-actions [hidden] {
+  display: none;
+}
+
+@media (max-width: 35.99rem) {
+  .cinema-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cinema-hero__content {
+    max-inline-size: calc(100% - 2rem);
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-hero *,
+  .cinema-hero *::before,
+  .cinema-hero *::after {
+    animation: none;
+    transition: none;
+  }
+}

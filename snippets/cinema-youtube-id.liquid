@@ -1,0 +1,60 @@
+{%- liquid
+  assign source = source_value | default: '' | strip
+  assign candidate = ''
+
+  if allow_raw_id
+    assign candidate = source
+  else
+    assign clean_url = source | split: '#' | first
+    assign path = clean_url | split: '?' | first
+    assign parts = path | split: '/'
+    assign host = parts[2]
+
+    if parts[0] == 'https:' and parts[1] == blank
+      if host == 'youtu.be' and parts.size == 4
+        assign candidate = parts[3]
+
+      elsif host == 'youtube.com' or host == 'www.youtube.com' or host == 'm.youtube.com'
+
+        if parts[3] == 'watch' and parts.size == 4
+          assign query = clean_url | split: '?' | last
+          assign parameters = query | split: '&'
+
+          for parameter in parameters
+            assign prefix = parameter | slice: 0, 2
+
+            if prefix == 'v='
+              assign candidate = parameter | remove_first: 'v='
+              break
+            endif
+          endfor
+
+        elsif parts.size == 5
+          if parts[3] == 'embed' or parts[3] == 'shorts'
+            assign candidate = parts[4]
+          endif
+        endif
+
+      endif
+    endif
+  endif
+
+  assign valid = false
+
+  if candidate.size == 11
+    assign valid = true
+    assign allowed = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'
+    assign characters = candidate | split: ''
+
+    for character in characters
+      unless allowed contains character
+        assign valid = false
+        break
+      endunless
+    endfor
+  endif
+
+  if valid
+    echo candidate
+  endif
+-%}

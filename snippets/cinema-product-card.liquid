@@ -1,0 +1,86 @@
+{% liquid
+  assign image_loading = image_loading | default: 'lazy'
+  assign poster = film.metafields.relax.preview_poster.value.preview_image | default: film.featured_image
+  assign duration = film.metafields.relax.duration_minutes.value | default: 0
+  assign resolutions = film.metafields.relax.resolution.value
+  assign formatted_price = film.price_min | money_with_currency
+  assign card_variant = film.variants.first
+%}
+
+<article class="cinema-card">
+  <a
+    class="cinema-card__link"
+    href="{{ film.url | escape }}"
+  >
+    <div class="cinema-card__artwork">
+      {% if poster != blank %}
+        {{
+          poster
+          | image_url: width: 1200
+          | image_tag:
+            widths: '320, 480, 640, 800, 960, 1200',
+            sizes: '(min-width: 80rem) 23vw, (min-width: 64rem) 30vw, (min-width: 36rem) 45vw, 95vw',
+            loading: image_loading,
+            alt: '',
+            class: 'cinema-card__image'
+        }}
+      {% else %}
+        <div class="cinema-card__placeholder" aria-hidden="true">
+          {% render 'cinema-icon', name: 'film' %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="cinema-card__content">
+      {% if heading_level == 2 %}
+        <h2 class="cinema-card__title">
+          {{ film.title | escape }}
+        </h2>
+      {% else %}
+        <h3 class="cinema-card__title">
+          {{ film.title | escape }}
+        </h3>
+      {% endif %}
+
+      {% if duration > 0 or resolutions != blank %}
+        <ul class="cinema-card__metadata" role="list">
+          {% if duration > 0 %}
+            <li>
+              {% render 'cinema-icon', name: 'duration' %}
+              <span>{{ duration }} {{ 'cinema.minutes_short' | t }}</span>
+            </li>
+          {% endif %}
+
+          {% if resolutions != blank %}
+            <li>
+              {% render 'cinema-icon', name: 'resolution' %}
+              <span>{{ resolutions | join: ' / ' | escape }}</span>
+            </li>
+          {% endif %}
+        </ul>
+      {% endif %}
+
+      <div class="cinema-card__pricing">
+        {% if film.price_varies %}
+          {{ 'cinema.from_price' | t: price: formatted_price }}
+        {% else %}
+          {% if film.variants.size == 1 and card_variant.compare_at_price != blank %}
+            {% if card_variant.compare_at_price > card_variant.price %}
+              <s class="cinema-card__original-price">
+                {{ card_variant.compare_at_price | money_with_currency }}
+              </s>
+            {% endif %}
+          {% endif %}
+
+          <span>{{ formatted_price }}</span>
+        {% endif %}
+      </div>
+
+      {% unless film.available %}
+        <span class="cinema-card__availability">
+          {{ 'catalog.sold_out' | t }}
+        </span>
+      {% endunless %}
+    </div>
+  </a>
+</article>

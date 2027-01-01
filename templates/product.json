@@ -9,10 +9,22 @@
       "settings": {
         "product_limit": 4
       }
+    },
+    "cinema_preview": {
+      "type": "cinema-preview",
+      "settings": {
+        "enable_legacy_sku_video": false
+      }
+    },
+    "film_specifications": {
+      "type": "film-specifications",
+      "settings": {}
     }
   },
   "order": [
+    "cinema_preview",
     "main",
+    "film_specifications",
     "recommendations"
   ]
 }

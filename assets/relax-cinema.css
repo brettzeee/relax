@@ -1,0 +1,202 @@
+/* RELAX Cinema — Video facade */
+
+.cinema-preview {
+  max-inline-size: var(--container-standard);
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-gutter);
+}
+
+.cinema-preview__heading {
+  font-size: var(--heading-2);
+  margin-block: 0 var(--space-4);
+}
+
+.cinema-player {
+  display: block;
+}
+
+.cinema-player__stage {
+  position: relative;
+  background: #0c151b;
+  aspect-ratio: 16 / 9;
+  min-block-size: 200px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.cinema-player__facade {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cinema-player__facade[hidden],
+.cinema-player__actions button[hidden] {
+  display: none;
+}
+
+.cinema-player__poster {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.cinema-player__play {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(64px, 8vw, 96px);
+  block-size: clamp(64px, 8vw, 96px);
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 60%);
+  transition: transform var(--motion-normal) ease;
+}
+
+.cinema-player__play svg {
+  inline-size: 44%;
+  block-size: 44%;
+}
+
+.cinema-player__facade:hover .cinema-player__play {
+  transform: scale(1.08);
+}
+
+.cinema-player__label {
+  z-index: 1;
+  margin-block-start: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: rgb(0 0 0 / 75%);
+  border-radius: var(--radius-sm);
+  color: #fff;
+}
+
+.cinema-player__iframe {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.cinema-player__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  margin-block-start: var(--space-2);
+}
+
+.cinema-player__actions a,
+.cinema-player__actions button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  font: inherit;
+}
+
+.cinema-player__actions button {
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.cinema-player__facade:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-player__play {
+    transition: none;
+  }
+
+  .cinema-player__facade:hover .cinema-player__play {
+    transform: none;
+  }
+}
+
+/* RELAX Cinema — Wide presentation */
+
+.cinema-preview--wide {
+  max-inline-size: var(--container-wide);
+}
+
+/* RELAX Cinema — Film specifications */
+
+.film-specifications {
+  max-inline-size: var(--container-standard);
+  margin-inline: auto;
+  padding: var(--section-spacing) var(--page-gutter);
+}
+
+.film-specifications__heading {
+  font-size: var(--heading-2);
+  margin-block: 0 var(--space-6);
+}
+
+.film-specifications__grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 180px), 1fr)
+  );
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.film-specification {
+  min-inline-size: 0;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.film-specification dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.film-specification dt svg {
+  flex-shrink: 0;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--color-accent);
+}
+
+.film-specification dd {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.film-specification ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.film-specification + .film-specification {
+  margin-block-start: 0;
+}

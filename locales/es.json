@@ -114,5 +114,24 @@
     "updating": "Actualizando tu carrito…",
     "updated": "Carrito actualizado.",
     "error": "No se pudo confirmar la actualización. Revisa tu carrito antes de volver a intentarlo."
+  },
+  "cinema": {
+    "film_preview": "Vista previa de la película",
+    "play_preview": "Reproducir vista previa",
+    "close_player": "Cerrar reproductor",
+    "watch_on_youtube": "Ver en YouTube",
+    "specifications": "Especificaciones de la película",
+    "duration": "Duración",
+    "duration_value": "{{ minutes }} min",
+    "resolution": "Resolución",
+    "locations": "Ubicaciones",
+    "audio": "Audio",
+    "film_style": "Estilo de película",
+    "featured_films": "Películas destacadas",
+    "view_collection": "Ver colección",
+    "choose_collection": "Selecciona una colección que contenga películas.",
+    "from_price": "Desde {{ price }}",
+    "minutes_short": "min",
+    "hero_label": "Presentación de vídeo cinematográfico"
   }
 }

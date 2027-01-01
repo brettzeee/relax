@@ -3,7 +3,7 @@
     "name": "theme_info",
     "theme_name": "RELAX",
     "theme_author": "Brett Zierath",
-    "theme_version": "0.4.0",
+    "theme_version": "0.5.0",
     "theme_documentation_url": "https://github.com/brettzeee/relax",
     "theme_support_url": "https://github.com/brettzeee/relax/issues"
   },
@@ -59,6 +59,32 @@
         "id": "enable_localization_controls",
         "label": "Enable language and country selectors",
         "default": false
+      }
+    ]
+  },
+  {
+    "name": "Catalog",
+    "settings": [
+      {
+        "type": "select",
+        "id": "catalog_card_style",
+        "label": "Product card presentation",
+        "options": [
+          {
+            "value": "standard",
+            "label": "Standard"
+          },
+          {
+            "value": "cinema",
+            "label": "Cinema"
+          },
+          {
+            "value": "automatic",
+            "label": "Automatic"
+          }
+        ],
+        "default": "standard",
+        "info": "Automatic uses Cinema cards for products assigned to the cinema template."
       }
     ]
   }

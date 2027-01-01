@@ -18,6 +18,7 @@
     {% render 'typography' %}
     {{ 'relax-core.css' | asset_url | stylesheet_tag }}
     {{ 'relax-discover.css' | asset_url | stylesheet_tag }}
+    {{ 'relax-cinema-cards.css' | asset_url | stylesheet_tag }}
     {{ 'relax-commerce.css' | asset_url | stylesheet_tag }}
     {{ 'relax-cart.css' | asset_url | stylesheet_tag }}
 
@@ -39,6 +40,14 @@
       type="module"
       src="{{ 'relax-cart.js' | asset_url }}"
     ></script>
+    {{ 'relax-cinema.css' | asset_url | stylesheet_tag }}
+    {{ 'relax-cinema-hero.css' | asset_url | stylesheet_tag }}
+
+    <script
+      type="module"
+      src="{{ 'relax-cinema.js' | asset_url }}"
+    ></script>
+
     {% if request.page_type == 'product' %}
       <script
         src="{{ 'relax-recommendations.js' | asset_url }}"
