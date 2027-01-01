@@ -35,6 +35,10 @@
       src="{{ 'relax-search.js' | asset_url }}"
       defer
     ></script>
+    <script
+      type="module"
+      src="{{ 'relax-cart.js' | asset_url }}"
+    ></script>
     {% if request.page_type == 'product' %}
       <script
         src="{{ 'relax-product.js' | asset_url }}"
@@ -56,5 +60,6 @@
     </main>
 
     {% sections 'footer-group' %}
+    {% section 'cart-drawer' %}
   </body>
 </html>

@@ -1,0 +1,105 @@
+<dialog
+  id="RelaxCartDrawer"
+  class="cart-drawer"
+  data-cart-dialog
+  data-section-id="{{ section.id }}"
+  data-cart-url="{{ routes.cart_url }}"
+  data-add-url="{{ routes.cart_add_url }}.js"
+  data-change-url="{{ routes.cart_change_url }}.js"
+  data-cart-label="{{ 'cart.title' | t | escape }}"
+  data-updating-message="{{ 'cart.updating' | t | escape }}"
+  data-updated-message="{{ 'cart.updated' | t | escape }}"
+  data-error-message="{{ 'cart.error' | t | escape }}"
+  aria-labelledby="CartDrawerTitle"
+>
+  <header class="cart-drawer__header">
+    <h2 id="CartDrawerTitle">
+      {{ 'cart.title' | t }}
+    </h2>
+
+    <button
+      type="button"
+      class="cart-drawer__close"
+      data-cart-close
+      aria-label="{{ 'cart.close' | t | escape }}"
+      autofocus
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="m6 6 12 12M18 6 6 18"/>
+      </svg>
+    </button>
+  </header>
+
+  <p
+    class="cart-drawer__status"
+    data-cart-status
+    role="status"
+    aria-live="polite"
+  ></p>
+
+  <div
+    class="cart-drawer__content"
+    data-cart-drawer-content
+    data-item-count="{{ cart.item_count }}"
+  >
+    {% if cart.item_count == 0 %}
+      <div class="cart-empty">
+        <h2>{{ 'cart.empty' | t }}</h2>
+
+        <a
+          class="cart-button cart-button--primary"
+          href="{{ routes.all_products_collection_url }}"
+        >
+          {{ 'cart.continue_shopping' | t }}
+        </a>
+      </div>
+    {% else %}
+      <form
+        action="{{ routes.cart_url }}"
+        method="post"
+        class="cart-drawer__form"
+      >
+        <ul
+          class="cart-items cart-drawer__items"
+          role="list"
+        >
+          {% for item in cart.items %}
+            {% render 'cart-item',
+              item: item,
+              index: forloop.index,
+              context: 'CartDrawer'
+            %}
+          {% endfor %}
+        </ul>
+
+        <div class="cart-drawer__footer">
+          {% render 'cart-summary' %}
+
+          <a
+            class="cart-button cart-drawer__view-cart"
+            href="{{ routes.cart_url }}"
+          >
+            {{ 'cart.view_cart' | t }}
+          </a>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

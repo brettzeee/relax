@@ -103,6 +103,13 @@
     "subtotal": "Subtotal",
     "estimated_total": "Estimated total",
     "checkout": "Checkout",
-    "checkout_notice": "Shipping and applicable taxes are finalized at checkout."
+    "checkout_notice": "Shipping and applicable taxes are finalized at checkout.",
+    "close": "Close cart",
+    "view_cart": "View cart",
+    "increase_quantity": "Increase quantity",
+    "decrease_quantity": "Decrease quantity",
+    "updating": "Updating your cart…",
+    "updated": "Cart updated.",
+    "error": "Unable to confirm the update. Please review your cart before trying again."
   }
 }

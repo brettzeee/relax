@@ -70,7 +70,20 @@
           {{ 'cart.quantity' | t }}
         </label>
 
-        <input
+        <div class="cart-quantity__controls">
+          {% if context == 'CartDrawer' %}
+            <button
+              type="button"
+              class="cart-quantity__step"
+              data-cart-step="-1"
+              data-line-key="{{ item.key | escape }}"
+              aria-label="{{ 'cart.decrease_quantity' | t | escape }}"
+            >
+              &minus;
+            </button>
+          {% endif %}
+
+          <input
           id="{{ context }}-Quantity-{{ index }}"
           type="number"
           name="updates[]"
@@ -81,6 +94,19 @@
           data-cart-quantity
           data-line-key="{{ item.key | escape }}"
         >
+
+          {% if context == 'CartDrawer' %}
+            <button
+              type="button"
+              class="cart-quantity__step"
+              data-cart-step="1"
+              data-line-key="{{ item.key | escape }}"
+              aria-label="{{ 'cart.increase_quantity' | t | escape }}"
+            >
+              +
+            </button>
+          {% endif %}
+        </div>
       </div>
 
       <a

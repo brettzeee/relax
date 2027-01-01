@@ -103,6 +103,13 @@
     "subtotal": "Subtotal",
     "estimated_total": "Total estimado",
     "checkout": "Finalizar compra",
-    "checkout_notice": "Los gastos de envío y los impuestos aplicables se determinan al finalizar la compra."
+    "checkout_notice": "Los gastos de envío y los impuestos aplicables se determinan al finalizar la compra.",
+    "close": "Cerrar carrito",
+    "view_cart": "Ver carrito",
+    "increase_quantity": "Aumentar cantidad",
+    "decrease_quantity": "Reducir cantidad",
+    "updating": "Actualizando tu carrito…",
+    "updated": "Carrito actualizado.",
+    "error": "No se pudo confirmar la actualización. Revisa tu carrito antes de volver a intentarlo."
   }
 }
