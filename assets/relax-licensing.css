@@ -1,0 +1,151 @@
+/* RELAX Licensing */
+
+.licensing-page {
+  padding-block: var(--section-spacing, 3rem);
+}
+
+.licensing-page__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-inline-size: var(--container-standard);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.licensing-page__introduction {
+  min-inline-size: 0;
+}
+
+.licensing-page__introduction h1 {
+  margin-block: 0 1.5rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.licensing-page__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-lg);
+  margin-block-end: 1.5rem;
+}
+
+.licensing-page__description {
+  line-height: 1.7;
+}
+
+.licensing-page__inquiry {
+  min-inline-size: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  scroll-margin-block-start: 2rem;
+}
+
+.licensing-page__inquiry h2 {
+  margin-block: 0 1.25rem;
+}
+
+.licensing-form__note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm, 0.875rem);
+  margin-block: 0 1.25rem;
+}
+
+.licensing-form__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.licensing-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-inline-size: 0;
+}
+
+.licensing-form__field label {
+  font-weight: 500;
+  font-size: var(--text-sm, 0.875rem);
+}
+
+.licensing-form__field input,
+.licensing-form__field select,
+.licensing-form__field textarea {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--touch-target, 44px);
+  padding: 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.licensing-form__field textarea {
+  resize: vertical;
+}
+
+.licensing-form__field :focus-visible,
+.licensing-form__submit:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.licensing-form__submit {
+  inline-size: 100%;
+  min-block-size: var(--touch-target, 44px);
+  margin-block-start: 1.5rem;
+  padding: 0.875rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.licensing-form__submit:hover {
+  background: var(--color-accent-hover);
+}
+
+.licensing-form__success,
+.licensing-form__errors {
+  padding: 1rem;
+  margin-block-end: 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+}
+
+.licensing-form__success {
+  color: var(--color-success);
+}
+
+.licensing-form__errors {
+  color: var(--color-error);
+}
+
+@media (min-width: 40rem) {
+  .licensing-form__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .licensing-form__field--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .licensing-page__inner {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.1fr);
+  }
+}

@@ -133,5 +133,27 @@
     "from_price": "ابتداءً من {{ price }}",
     "minutes_short": "دقيقة",
     "hero_label": "عرض فيديو سينمائي"
+  },
+  "licensing": {
+    "inquiry_heading": "استفسار عن الترخيص",
+    "name": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "organization": "المؤسسة (اختياري)",
+    "application": "الاستخدام المقصود",
+    "select_application": "اختر الاستخدام",
+    "project_details": "أخبرنا عن مشروعك",
+    "submit": "إرسال الاستفسار",
+    "required_fields": "الحقول المميزة بعلامة * إلزامية.",
+    "success": "شكرًا لاستفسارك. تم إرسال رسالتك.",
+    "use_cases": {
+      "healthcare": "الرعاية الصحية",
+      "hospitality": "الضيافة",
+      "wellness": "العافية",
+      "corporate": "بيئات الشركات",
+      "education": "التعليم",
+      "digital_signage": "اللافتات الرقمية",
+      "media_production": "الإنتاج الإعلامي",
+      "other": "أخرى"
+    }
   }
 }

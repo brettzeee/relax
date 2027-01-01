@@ -1,0 +1,77 @@
+<section
+  class="licensing-page"
+  aria-labelledby="LicensingHeading-{{ section.id }}"
+>
+  <div class="licensing-page__inner">
+    <div class="licensing-page__introduction">
+      <h1 id="LicensingHeading-{{ section.id }}">
+        {% if section.settings.heading != blank %}
+          {{ section.settings.heading | escape }}
+        {% else %}
+          {{ page.title | default: shop.name | escape }}
+        {% endif %}
+      </h1>
+
+      {% if section.settings.image != blank %}
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag:
+            widths: '480, 720, 960, 1280, 1600',
+            sizes: '(min-width: 64rem) 45vw, 95vw',
+            loading: 'eager',
+            class: 'licensing-page__image'
+        }}
+      {% endif %}
+
+      {% if page.content != blank %}
+        <div class="licensing-page__description rte">
+          {{ page.content }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <div class="licensing-page__description rte">
+          {{ section.settings.description }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div
+      id="LicensingInquiry-{{ section.id }}"
+      class="licensing-page__inquiry"
+    >
+      <h2>
+        {{ 'licensing.inquiry_heading' | t }}
+      </h2>
+
+      {% render 'licensing-form', section_id: section.id %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Licensing page",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Page heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Licensing image"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Additional description"
+    }
+  ]
+}
+{% endschema %}

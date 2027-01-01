@@ -133,5 +133,27 @@
     "from_price": "Desde {{ price }}",
     "minutes_short": "min",
     "hero_label": "Presentación de vídeo cinematográfico"
+  },
+  "licensing": {
+    "inquiry_heading": "Consulta sobre licencias",
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "organization": "Organización (opcional)",
+    "application": "Uso previsto",
+    "select_application": "Selecciona un uso",
+    "project_details": "Cuéntanos sobre tu proyecto",
+    "submit": "Enviar consulta",
+    "required_fields": "Los campos marcados con * son obligatorios.",
+    "success": "Gracias por tu consulta. Tu mensaje ha sido enviado.",
+    "use_cases": {
+      "healthcare": "Atención sanitaria",
+      "hospitality": "Hostelería",
+      "wellness": "Bienestar",
+      "corporate": "Entornos corporativos",
+      "education": "Educación",
+      "digital_signage": "Señalización digital",
+      "media_production": "Producción audiovisual",
+      "other": "Otro"
+    }
   }
 }

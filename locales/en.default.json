@@ -133,5 +133,27 @@
     "from_price": "From {{ price }}",
     "minutes_short": "min",
     "hero_label": "Cinematic video presentation"
+  },
+  "licensing": {
+    "inquiry_heading": "Licensing inquiry",
+    "name": "Full name",
+    "email": "Email address",
+    "organization": "Organization (optional)",
+    "application": "Intended application",
+    "select_application": "Select an application",
+    "project_details": "Tell us about your project",
+    "submit": "Submit inquiry",
+    "required_fields": "Fields marked with * are required.",
+    "success": "Thank you for your inquiry. Your message has been submitted.",
+    "use_cases": {
+      "healthcare": "Healthcare",
+      "hospitality": "Hospitality",
+      "wellness": "Wellness",
+      "corporate": "Corporate environments",
+      "education": "Education",
+      "digital_signage": "Digital signage",
+      "media_production": "Media production",
+      "other": "Other"
+    }
   }
 }
