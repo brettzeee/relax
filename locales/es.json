@@ -154,6 +154,10 @@
       "digital_signage": "Señalización digital",
       "media_production": "Producción audiovisual",
       "other": "Otro"
-    }
+    },
+    "commercial_heading": "Licencias comerciales",
+    "commercial_description": "¿Te interesa utilizar este producto en un proyecto comercial?",
+    "request_information": "Solicitar información sobre licencias",
+    "product_of_interest": "Producto de interés"
   }
 }

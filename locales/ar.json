@@ -154,6 +154,10 @@
       "digital_signage": "اللافتات الرقمية",
       "media_production": "الإنتاج الإعلامي",
       "other": "أخرى"
-    }
+    },
+    "commercial_heading": "الترخيص التجاري",
+    "commercial_description": "هل ترغب في استخدام هذا المنتج في مشروع تجاري؟",
+    "request_information": "طلب معلومات الترخيص",
+    "product_of_interest": "المنتج المطلوب"
   }
 }

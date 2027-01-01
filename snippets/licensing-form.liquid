@@ -4,6 +4,7 @@
 %}
 
 {% form 'contact', id: form_id, class: 'licensing-form' %}
+  {% capture licensing_form_content %}
   {% if form.posted_successfully? %}
     <div class="licensing-form__success" role="status">
       {{ 'licensing.success' | t }}
@@ -20,6 +21,37 @@
       name="contact[inquiry_type]"
       value="Licensing"
     >
+
+    {% if licensing_product != blank %}
+      <div class="licensing-form__product-context">
+        <span>{{ 'licensing.product_of_interest' | t }}</span>
+        <strong>{{ licensing_product.title | escape }}</strong>
+      </div>
+
+      <input
+        type="hidden"
+        name="contact[product_title]"
+        value="{{ licensing_product.title | escape }}"
+      >
+
+      <input
+        type="hidden"
+        name="contact[product_id]"
+        value="{{ licensing_product.id }}"
+      >
+
+      <input
+        type="hidden"
+        name="contact[product_handle]"
+        value="{{ licensing_product.handle | escape }}"
+      >
+
+      <input
+        type="hidden"
+        name="contact[product_url]"
+        value="{{ shop.url | append: licensing_product.url | escape }}"
+      >
+    {% endif %}
 
     <p class="licensing-form__note">
       {{ 'licensing.required_fields' | t }}
@@ -109,5 +141,25 @@
     <button class="licensing-form__submit" type="submit">
       {{ 'licensing.submit' | t }}
     </button>
+  {% endif %}
+  {% endcapture %}
+
+  {% if licensing_product != blank %}
+    <details
+      class="licensing-form__disclosure"
+      {% if form.posted_successfully? or form.errors %}
+        open
+      {% endif %}
+    >
+      <summary>
+        {{ 'licensing.request_information' | t }}
+      </summary>
+
+      <div class="licensing-form__disclosure-content">
+        {{ licensing_form_content }}
+      </div>
+    </details>
+  {% else %}
+    {{ licensing_form_content }}
   {% endif %}
 {% endform %}

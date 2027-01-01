@@ -58,3 +58,35 @@ Licensing and Stream are implemented in Milestone 006.
 
 Reviews and Support move to Milestone 007 pending
 receipt of the existing Yotpo review export.
+
+## Product-Specific Licensing
+
+Merchants may add the optional Product Licensing section
+to any product template.
+
+The reusable licensing form accepts an optional product
+context containing:
+
+- Product title.
+- Product ID.
+- Product handle.
+- Product URL.
+
+Product details are included in native Shopify contact
+form submissions.
+
+The product inquiry form uses a native HTML disclosure
+and remains collapsed until requested by the customer.
+
+Submission success and validation errors reopen the
+disclosure automatically.
+
+Licensing inquiries are independent of product variants,
+inventory, cart operations and checkout.
+
+Submitted product context must be treated as customer
+provided information and verified by the merchant before
+fulfillment or license issuance.
+
+General licensing inquiries remain available without
+product context.

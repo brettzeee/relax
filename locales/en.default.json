@@ -154,6 +154,10 @@
       "digital_signage": "Digital signage",
       "media_production": "Media production",
       "other": "Other"
-    }
+    },
+    "commercial_heading": "Commercial licensing",
+    "commercial_description": "Interested in using this product for a commercial project?",
+    "request_information": "Request licensing information",
+    "product_of_interest": "Product of interest"
   }
 }

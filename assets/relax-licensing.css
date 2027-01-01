@@ -149,3 +149,75 @@
       minmax(0, 1.1fr);
   }
 }
+
+/* RELAX Licensing — Product inquiries */
+
+.product-licensing {
+  padding-block: var(--section-spacing, 3rem);
+  padding-inline: var(--page-gutter);
+}
+
+.product-licensing__inner {
+  max-inline-size: var(--container-standard);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.product-licensing__header h2 {
+  margin-block: 0 0.75rem;
+  font-size: var(--heading-2);
+}
+
+.product-licensing__header p {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.licensing-form__disclosure {
+  margin-block-start: 1.5rem;
+}
+
+.licensing-form__disclosure summary {
+  box-sizing: border-box;
+  inline-size: fit-content;
+  min-block-size: var(--touch-target, 44px);
+  max-inline-size: 100%;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-surface-secondary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.licensing-form__disclosure summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.licensing-form__disclosure-content {
+  max-inline-size: var(--container-reading);
+  margin-block-start: 1.5rem;
+}
+
+.licensing-form__product-context {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem;
+  margin-block-end: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-background);
+  overflow-wrap: anywhere;
+}
+
+.licensing-form__product-context span {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm, 0.875rem);
+}
