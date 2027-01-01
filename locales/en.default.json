@@ -119,6 +119,13 @@
     "film_preview": "Film preview",
     "play_preview": "Play film preview",
     "close_player": "Close player",
-    "watch_on_youtube": "Watch on YouTube"
+    "watch_on_youtube": "Watch on YouTube",
+    "specifications": "Film specifications",
+    "duration": "Duration",
+    "duration_value": "{{ minutes }} min",
+    "resolution": "Resolution",
+    "locations": "Locations",
+    "audio": "Audio",
+    "film_style": "Film style"
   }
 }

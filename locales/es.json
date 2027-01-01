@@ -119,6 +119,13 @@
     "film_preview": "Vista previa de la película",
     "play_preview": "Reproducir vista previa",
     "close_player": "Cerrar reproductor",
-    "watch_on_youtube": "Ver en YouTube"
+    "watch_on_youtube": "Ver en YouTube",
+    "specifications": "Especificaciones de la película",
+    "duration": "Duración",
+    "duration_value": "{{ minutes }} min",
+    "resolution": "Resolución",
+    "locations": "Ubicaciones",
+    "audio": "Audio",
+    "film_style": "Estilo de película"
   }
 }

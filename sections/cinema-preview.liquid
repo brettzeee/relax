@@ -65,7 +65,7 @@
   %}
 
   <section
-    class="cinema-preview"
+    class="cinema-preview cinema-preview--{{ section.settings.presentation | default: 'standard' }}"
     aria-labelledby="CinemaHeading-{{ section.id }}"
     data-video-source="{{ video_source }}"
   >
@@ -134,7 +134,9 @@
 {
   "name": "Cinema preview",
   "enabled_on": {
-    "templates": ["product"]
+    "templates": [
+      "product"
+    ]
   },
   "settings": [
     {
@@ -143,6 +145,22 @@
       "label": "Use first variant SKU as YouTube ID",
       "info": "Enable only for catalogs that store YouTube video IDs in the first variant SKU.",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "presentation",
+      "label": "Video presentation",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "wide",
+          "label": "Wide cinematic"
+        }
+      ],
+      "default": "standard"
     }
   ],
   "presets": [

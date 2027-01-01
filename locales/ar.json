@@ -119,6 +119,13 @@
     "film_preview": "معاينة الفيلم",
     "play_preview": "تشغيل معاينة الفيلم",
     "close_player": "إغلاق المشغل",
-    "watch_on_youtube": "المشاهدة على يوتيوب"
+    "watch_on_youtube": "المشاهدة على يوتيوب",
+    "specifications": "مواصفات الفيلم",
+    "duration": "المدة",
+    "duration_value": "{{ minutes }} دقيقة",
+    "resolution": "الدقة",
+    "locations": "المواقع",
+    "audio": "الصوت",
+    "film_style": "نمط الفيلم"
   }
 }

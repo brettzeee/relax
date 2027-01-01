@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "cinema_preview": {
+      "type": "cinema-preview",
+      "settings": {
+        "enable_legacy_sku_video": false,
+        "presentation": "wide"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_vendor": false,
+        "show_description": true,
+        "media_ratio": "landscape",
+        "show_accelerated_checkout": false,
+        "show_delivery_information": true
+      }
+    },
+    "film_specifications": {
+      "type": "film-specifications",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_limit": 4
+      }
+    }
+  },
+  "order": [
+    "cinema_preview",
+    "main",
+    "film_specifications",
+    "recommendations"
+  ]
+}

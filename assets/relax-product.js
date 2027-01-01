@@ -314,6 +314,13 @@ class RelaxProduct extends HTMLElement {
         return;
       }
 
+      const view = new URL(window.location.href)
+        .searchParams.get('view');
+
+      if (view && !destination.searchParams.has('view')) {
+        destination.searchParams.set('view', view);
+      }
+
       this.updateProduct(destination, link);
     }, options);
 

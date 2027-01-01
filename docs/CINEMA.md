@@ -114,3 +114,32 @@ provider-specific implementation.
 
 Store privacy requirements and external provider behavior
 remain subject to final integration validation.
+
+## Film Specifications and Cinematic Product Templates
+
+The film specifications section reads typed product data
+from the existing relax metafield namespace.
+
+Supported presentation fields:
+
+- duration_minutes
+- resolution
+- locations
+- audio_type
+- film_style
+
+Missing or incorrectly typed fields must not introduce
+fabricated product information or empty specification panels.
+
+The licensing_enabled metafield remains reserved for RELAX
+Licensing.
+
+The standard product template includes optional Cinema
+sections that render only when applicable data exists.
+
+The alternate product.cinema.json template enables a
+wider video presentation while retaining Commerce purchasing
+and Discover recommendation functionality.
+
+Legacy SKU compatibility remains merchant-configurable
+on both templates.
