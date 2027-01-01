@@ -134,7 +134,7 @@ Target: v0.4.0
 ### Deferred Integration Validation
 
 - Actual video playback: Milestone 005.
-- Installed app compatibility: Milestones 006 and 008.
+- Installed app compatibility: Milestones 007 and 008.
 - Live accelerated payment processing: Milestone 008.
 - Advanced wholesale quantity rules: Milestone 008.
 - Digital and physical fulfillment: Milestone 009.
@@ -168,24 +168,9 @@ Status: Complete — core Cinema release
 - [ ] Implement optional film metadata overlays
 - [ ] Evaluate supported YouTube player appearance customization
 
-## Milestone 006 - RELAX Reviews and Support
+## Milestone 006 - RELAX Licensing and Stream
 
 Target: v0.6.0
-
-- [ ] Determine review data provider
-- [ ] Export existing Yotpo review data
-- [ ] Validate and map existing reviews
-- [ ] Implement provider-independent review components
-- [ ] Implement review rating summaries
-- [ ] Establish review submission and moderation workflow
-- [ ] Test review migration
-- [ ] Evaluate Shopify Inbox
-- [ ] Implement customer support sections
-- [ ] Validate replacement integrations
-
-## Milestone 007 - RELAX Licensing and Stream
-
-Target: v0.7.0
 
 - [ ] Implement licensing landing page
 - [ ] Implement guided licensing inquiry form
@@ -199,6 +184,23 @@ Target: v0.7.0
 - [ ] Implement subscriber login links
 - [ ] Implement streaming film associations
 - [ ] Implement streaming conversion tracking
+
+## Milestone 007 - RELAX Reviews and Support
+
+Target: v0.7.0
+
+Status: Deferred pending Yotpo review export.
+
+- [ ] Determine review data provider
+- [ ] Export existing Yotpo review data
+- [ ] Validate and map existing reviews
+- [ ] Implement provider-independent review components
+- [ ] Implement review rating summaries
+- [ ] Establish review submission and moderation workflow
+- [ ] Test review migration
+- [ ] Evaluate Shopify Inbox
+- [ ] Implement customer support sections
+- [ ] Validate replacement integrations
 
 ## Milestone 008 - Quality and Optimization
 

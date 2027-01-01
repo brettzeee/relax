@@ -8,7 +8,7 @@ for elegant, immersive commerce experiences.
 - Author: Brett Zierath
 - Status: Pre-Alpha
 - Version: 0.5.0
-- Current Milestone: 006 - RELAX Reviews and Support
+- Current Milestone: 006 - RELAX Licensing and Stream
 - Flagship Implementation: NatureRelaxation.com
 
 ## Philosophy
