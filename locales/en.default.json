@@ -126,6 +126,11 @@
     "resolution": "Resolution",
     "locations": "Locations",
     "audio": "Audio",
-    "film_style": "Film style"
+    "film_style": "Film style",
+    "featured_films": "Featured films",
+    "view_collection": "View collection",
+    "choose_collection": "Choose a collection containing films.",
+    "from_price": "From {{ price }}",
+    "minutes_short": "min"
   }
 }

@@ -1,0 +1,84 @@
+{% liquid
+  assign film_collection = section.settings.collection
+  assign heading = section.settings.heading
+%}
+
+{% if film_collection != blank and film_collection.products.size > 0 %}
+  <section
+    class="cinema-collection"
+    aria-labelledby="CinemaCollectionHeading-{{ section.id }}"
+  >
+    <div class="cinema-collection__inner">
+      <div class="cinema-collection__header">
+        <h2 id="CinemaCollectionHeading-{{ section.id }}">
+          {% if heading != blank %}
+            {{ heading | escape }}
+          {% else %}
+            {{ 'cinema.featured_films' | t }}
+          {% endif %}
+        </h2>
+
+        {% if section.settings.show_view_all %}
+          <a
+            class="cinema-collection__view-all"
+            href="{{ film_collection.url | escape }}"
+          >
+            {{ 'cinema.view_collection' | t }}
+          </a>
+        {% endif %}
+      </div>
+
+      <ul class="cinema-collection__grid" role="list">
+        {% for film in film_collection.products limit: section.settings.products_to_show %}
+          <li>
+            {% render 'cinema-product-card', film: film %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% elsif request.design_mode %}
+  <div class="cinema-collection">
+    <div class="cinema-collection__inner">
+      <p>{{ 'cinema.choose_collection' | t }}</p>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Featured film collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Film collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Films to display",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view collection link",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured film collection"
+    }
+  ]
+}
+{% endschema %}

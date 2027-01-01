@@ -143,3 +143,40 @@ and Discover recommendation functionality.
 
 Legacy SKU compatibility remains merchant-configurable
 on both templates.
+
+## Cinematic Product Cards
+
+RELAX Cinema provides a reusable film-specific product card
+and configurable Featured Film Collection section.
+
+### Card capabilities
+
+- Responsive 16:9 artwork.
+- Optional preview poster metafield.
+- Featured product image fallback.
+- Typed duration and resolution metadata.
+- Native Shopify pricing and availability.
+- Coast and Tide appearance compatibility.
+- Responsive layout and RTL support.
+- Reduced-motion-aware image transitions.
+
+### Merchant configuration
+
+Add a Featured Film Collection section using the Shopify
+theme editor and select an existing product collection.
+
+Merchants may configure the section heading, number of
+films displayed and collection navigation link.
+
+Unconfigured sections are hidden from customers.
+
+### Performance constraints
+
+Film cards must not instantiate video players, fetch
+YouTube thumbnails or download third-party player scripts.
+
+Playback remains a deliberate customer action on the
+associated product page.
+
+Standard RELAX Discover product cards remain available
+for general merchandise.

@@ -126,6 +126,11 @@
     "resolution": "الدقة",
     "locations": "المواقع",
     "audio": "الصوت",
-    "film_style": "نمط الفيلم"
+    "film_style": "نمط الفيلم",
+    "featured_films": "أفلام مميزة",
+    "view_collection": "عرض المجموعة",
+    "choose_collection": "اختر مجموعة تحتوي على أفلام.",
+    "from_price": "ابتداءً من {{ price }}",
+    "minutes_short": "دقيقة"
   }
 }
