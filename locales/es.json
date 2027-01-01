@@ -90,5 +90,19 @@
     "updating": "Actualizando opciones del producto...",
     "options_updated": "Opciones del producto actualizadas.",
     "purchase_options_unavailable": "Las opciones de compra no están disponibles."
+  },
+  "cart": {
+    "title": "Carrito de compras",
+    "empty": "Tu carrito está vacío",
+    "continue_shopping": "Seguir comprando",
+    "quantity": "Cantidad",
+    "remove": "Eliminar",
+    "update": "Actualizar carrito",
+    "original_price": "Precio original",
+    "summary": "Resumen del pedido",
+    "subtotal": "Subtotal",
+    "estimated_total": "Total estimado",
+    "checkout": "Finalizar compra",
+    "checkout_notice": "Los gastos de envío y los impuestos aplicables se determinan al finalizar la compra."
   }
 }

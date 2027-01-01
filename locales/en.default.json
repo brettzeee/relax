@@ -90,5 +90,19 @@
     "updating": "Updating product options...",
     "options_updated": "Product options updated.",
     "purchase_options_unavailable": "Purchase options are currently unavailable."
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "empty": "Your cart is empty",
+    "continue_shopping": "Continue shopping",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "update": "Update cart",
+    "original_price": "Original price",
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "estimated_total": "Estimated total",
+    "checkout": "Checkout",
+    "checkout_notice": "Shipping and applicable taxes are finalized at checkout."
   }
 }

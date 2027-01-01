@@ -90,5 +90,19 @@
     "updating": "جارٍ تحديث خيارات المنتج...",
     "options_updated": "تم تحديث خيارات المنتج.",
     "purchase_options_unavailable": "خيارات الشراء غير متاحة حالياً."
+  },
+  "cart": {
+    "title": "سلة التسوق",
+    "empty": "سلة التسوق فارغة",
+    "continue_shopping": "متابعة التسوق",
+    "quantity": "الكمية",
+    "remove": "إزالة",
+    "update": "تحديث السلة",
+    "original_price": "السعر الأصلي",
+    "summary": "ملخص الطلب",
+    "subtotal": "المجموع الفرعي",
+    "estimated_total": "الإجمالي التقديري",
+    "checkout": "إتمام الشراء",
+    "checkout_notice": "يتم تحديد تكاليف الشحن والضرائب المطبقة عند إتمام الشراء."
   }
 }
