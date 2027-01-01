@@ -5,9 +5,9 @@
 - Project: RELAX
 - Author: Brett Zierath
 - Status: Pre-Alpha
-- Current Version: 0.3.0
+- Current Version: 0.4.0
 - Release Target: 1.0.0
-- Current Milestone: 004
+- Current Milestone: 005
 - Flagship Implementation: NatureRelaxation.com
 
 ## Milestone 000 - Discovery and Development Environment
@@ -109,18 +109,35 @@ Target: v0.3.0
 
 Target: v0.4.0
 
-- [ ] Implement standard product templates
-- [ ] Implement product variant selectors
-- [ ] Implement pricing components
-- [ ] Implement product availability states
-- [ ] Implement product forms
-- [ ] Implement AJAX cart drawer
-- [ ] Implement full cart page
-- [ ] Implement accelerated checkout support
-- [ ] Implement digital product presentation
-- [ ] Implement physical product presentation
-- [ ] Implement product recommendations
-- [ ] Validate Shopify app block compatibility
+- [x] Implement standard product templates
+- [x] Implement product media gallery
+- [x] Implement responsive slideshow and thumbnails
+- [x] Implement native product media support
+- [x] Implement product variant selectors
+- [x] Implement contextual variant selection
+- [x] Implement pricing components
+- [x] Implement product availability states
+- [x] Implement product forms
+- [x] Establish standardized development catalog
+- [x] Implement AJAX cart drawer
+- [x] Implement synchronized cart updates
+- [x] Implement full cart page
+- [x] Implement accelerated checkout support
+- [x] Implement digital product presentation
+- [x] Implement physical product presentation
+- [x] Implement product recommendations
+- [x] Implement Shopify app block support
+- [x] Complete development-store validation
+- [x] Document Commerce architecture
+- [x] Close Milestone 004
+
+### Deferred Integration Validation
+
+- Actual video playback: Milestone 005.
+- Installed app compatibility: Milestones 006 and 008.
+- Live accelerated payment processing: Milestone 008.
+- Advanced wholesale quantity rules: Milestone 008.
+- Digital and physical fulfillment: Milestone 009.
 
 ## Milestone 005 - RELAX Cinema
 
@@ -138,6 +155,7 @@ Target: v0.5.0
 - [ ] Implement editorial content sections
 - [ ] Implement theater mode
 - [ ] Validate video accessibility and performance
+- [ ] Validate actual video playback
 
 ## Milestone 006 - RELAX Reviews and Support
 
@@ -188,6 +206,9 @@ Target: v0.9.0
 - [ ] Optimize images, CSS and JavaScript
 - [ ] Validate structured SEO data
 - [ ] Validate third-party app compatibility
+- [ ] Validate installed Shopify app blocks
+- [ ] Validate accelerated payment processing
+- [ ] Validate advanced wholesale quantity rules
 - [ ] Resolve release-blocking defects
 - [ ] Prepare release candidate
 

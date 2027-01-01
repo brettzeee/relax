@@ -146,3 +146,20 @@ If Shopify store data appears outdated, compare the
 localhost preview with the hosted development preview.
 
 Temporary diagnostics must be removed before committing.
+
+## Development Catalog and Commerce Validation
+
+Use the standardized fixtures documented in TEST_CATALOG.md
+for manual product, variant, gallery and cart validation.
+
+Test both Coast and Tide appearances at desktop and mobile
+viewport sizes.
+
+Verify native product and cart functionality without
+JavaScript.
+
+Keep merchant-specific theme editor configuration separate
+from reusable theme source.
+
+Accelerated checkout, digital fulfillment and app extension
+behavior require environment-specific integration testing.

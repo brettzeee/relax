@@ -7,8 +7,8 @@ for elegant, immersive commerce experiences.
 
 - Author: Brett Zierath
 - Status: Pre-Alpha
-- Version: 0.3.0
-- Current Milestone: 004 - RELAX Commerce
+- Version: 0.4.0
+- Current Milestone: 005 - RELAX Cinema
 - Flagship Implementation: NatureRelaxation.com
 
 ## Philosophy

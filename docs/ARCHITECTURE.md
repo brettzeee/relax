@@ -888,3 +888,64 @@ Potential post-launch enhancements include:
 
 Future features must not introduce mandatory
 production infrastructure into RELAX Core.
+
+## RELAX Commerce v0.4.0 — Implementation Notes
+
+### Product Architecture
+
+RELAX uses native Shopify product forms and contextual
+variant selection through server-rendered product sections.
+
+Product gallery enhancements support native product media,
+responsive thumbnails, slideshow navigation, keyboard
+controls and reduced-motion preferences.
+
+Purchasing controls prevent stale variant submissions during
+pending product selection updates.
+
+### Cart Architecture
+
+Shopify remains the authoritative source of cart state,
+inventory, pricing, discounts and checkout behavior.
+
+The native cart page provides non-JavaScript purchasing
+functionality.
+
+The asynchronous cart drawer uses native HTML dialog behavior,
+Shopify AJAX cart endpoints and bundled section rendering.
+
+Cart mutations are not automatically retried after ambiguous
+failures. RELAX reconciles state through read-only section
+requests or falls back to the native cart page.
+
+The drawer and dedicated cart page share reusable Liquid
+line item and summary components.
+
+### Recommendations
+
+Product recommendations use Shopify's native recommendations
+API and deferred section rendering.
+
+Existing Discover product cards are reused.
+
+### Checkout and Extensions
+
+Accelerated checkout is merchant-configurable and disabled
+by default.
+
+Product delivery presentation uses native variant shipping
+requirements.
+
+Shopify app blocks are supported by the product section.
+App blocks remain outside the dynamically replaced product
+component.
+
+Actual payment processing, installed-app behavior, wholesale
+quantity rules and digital fulfillment require additional
+integration validation.
+
+### Runtime Dependencies
+
+RELAX continues to have no third-party storefront runtime
+dependencies. All theme-owned behavior uses Liquid, HTML,
+CSS and vanilla JavaScript.
