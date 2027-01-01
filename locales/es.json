@@ -114,5 +114,11 @@
     "updating": "Actualizando tu carrito…",
     "updated": "Carrito actualizado.",
     "error": "No se pudo confirmar la actualización. Revisa tu carrito antes de volver a intentarlo."
+  },
+  "cinema": {
+    "film_preview": "Vista previa de la película",
+    "play_preview": "Reproducir vista previa",
+    "close_player": "Cerrar reproductor",
+    "watch_on_youtube": "Ver en YouTube"
   }
 }

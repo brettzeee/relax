@@ -9,9 +9,16 @@
       "settings": {
         "product_limit": 4
       }
+    },
+    "cinema_preview": {
+      "type": "cinema-preview",
+      "settings": {
+        "enable_legacy_sku_video": false
+      }
     }
   },
   "order": [
+    "cinema_preview",
     "main",
     "recommendations"
   ]

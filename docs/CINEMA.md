@@ -71,3 +71,46 @@ and should be uploaded to the development product catalog.
 - Coast and Tide compatibility
 - RTL presentation
 - Storefront performance
+
+## YouTube Catalog Compatibility
+
+NatureRelaxation's established YouTube associations
+are retained as a first-class Cinema feature.
+
+The first product variant SKU represents the legacy
+product-level YouTube identifier.
+
+Selected variant changes must not alter this association.
+
+### YouTube Source Precedence
+
+1. Explicit supported YouTube preview metafield URL.
+2. Native Shopify YouTube external media association.
+3. Validated first variant SKU, when legacy mode is enabled.
+
+Unsupported explicit preview URLs fail closed.
+
+The legacy SKU feature is disabled by default and can be
+enabled once per product template.
+
+Original inventory SKUs are never modified by RELAX.
+
+### Deferred Playback
+
+The initial video facade uses Shopify-hosted poster imagery.
+
+No YouTube iframe or remote thumbnail is requested before
+customer activation.
+
+Playback uses YouTube privacy-enhanced embeds.
+
+A direct YouTube link provides a fallback when JavaScript
+is unavailable or embedding fails.
+
+Native uploaded videos remain supported by Commerce.
+
+Vimeo and other preview sources require subsequent
+provider-specific implementation.
+
+Store privacy requirements and external provider behavior
+remain subject to final integration validation.

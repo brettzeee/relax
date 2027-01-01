@@ -114,5 +114,11 @@
     "updating": "Updating your cart…",
     "updated": "Cart updated.",
     "error": "Unable to confirm the update. Please review your cart before trying again."
+  },
+  "cinema": {
+    "film_preview": "Film preview",
+    "play_preview": "Play film preview",
+    "close_player": "Close player",
+    "watch_on_youtube": "Watch on YouTube"
   }
 }
