@@ -1,0 +1,70 @@
+{% assign form_id = 'ProductForm-' | append: section_id %}
+{% assign can_purchase = false %}
+{% assign button_label = 'product.unavailable' | t %}
+
+{% if variant != blank %}
+  {% if variant.available %}
+    {% if variant.requires_selling_plan %}
+      {% assign button_label = 'product.purchase_options_unavailable' | t %}
+    {% else %}
+      {% assign can_purchase = true %}
+      {% assign button_label = 'product.add_to_cart' | t %}
+    {% endif %}
+  {% else %}
+    {% assign button_label = 'product.sold_out' | t %}
+  {% endif %}
+{% endif %}
+
+{% form 'product', product, id: form_id, class: 'product-form' %}
+  <input
+    type="hidden"
+    name="id"
+    value="{{ variant.id }}"
+    data-variant-id
+    {% unless can_purchase %}
+      disabled
+    {% endunless %}
+  >
+
+  {% if can_purchase %}
+    {% assign minimum_quantity = variant.quantity_rule.min | default: 1 %}
+    {% assign quantity_increment = variant.quantity_rule.increment | default: 1 %}
+
+    <div class="product-form__quantity">
+      <label for="ProductQuantity-{{ section_id }}">
+        {{ 'product.quantity' | t }}
+      </label>
+
+      <input
+        id="ProductQuantity-{{ section_id }}"
+        type="number"
+        name="quantity"
+        value="{{ minimum_quantity }}"
+        min="{{ minimum_quantity }}"
+        step="{{ quantity_increment }}"
+        {% if variant.quantity_rule.max != blank %}
+          max="{{ variant.quantity_rule.max }}"
+        {% endif %}
+        required
+      >
+    </div>
+  {% endif %}
+
+  {% if form.errors %}
+    <div class="product-form__errors" role="alert">
+      {{ form.errors | default_errors }}
+    </div>
+  {% endif %}
+
+  <button
+    type="submit"
+    name="add"
+    class="product-form__submit"
+    data-add-to-cart
+    {% unless can_purchase %}
+      disabled
+    {% endunless %}
+  >
+    {{ button_label }}
+  </button>
+{% endform %}

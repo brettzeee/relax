@@ -73,5 +73,22 @@
     "pagination": "ترقيم الصفحات",
     "collections": "المجموعات",
     "no_collections": "لم يتم العثور على مجموعات."
+  },
+  "product": {
+    "available": "متاح",
+    "sold_out": "نفد المخزون",
+    "unavailable": "غير متاح",
+    "media_gallery": "معرض وسائط المنتج",
+    "view_media": "عرض الوسائط",
+    "media_preview": "معاينة الوسائط",
+    "regular_price": "السعر العادي",
+    "sale_price": "سعر العرض",
+    "previous_media": "الوسائط السابقة",
+    "next_media": "الوسائط التالية",
+    "quantity": "الكمية",
+    "add_to_cart": "أضف إلى السلة",
+    "updating": "جارٍ تحديث خيارات المنتج...",
+    "options_updated": "تم تحديث خيارات المنتج.",
+    "purchase_options_unavailable": "خيارات الشراء غير متاحة حالياً."
   }
 }

@@ -1,0 +1,29 @@
+<div class="product-price" data-product-price>
+  {% if variant != blank %}
+    {% if variant.compare_at_price != blank
+      and variant.compare_at_price > variant.price
+    %}
+      <span class="product-price__compare">
+        <span class="commerce-visually-hidden">
+          {{ 'product.regular_price' | t }}
+        </span>
+
+        <s>
+          {% render 'money', amount: variant.compare_at_price %}
+        </s>
+      </span>
+
+      <span class="product-price__sale">
+        <span class="commerce-visually-hidden">
+          {{ 'product.sale_price' | t }}
+        </span>
+
+        {% render 'money', amount: variant.price %}
+      </span>
+    {% else %}
+      <span class="product-price__regular">
+        {% render 'money', amount: variant.price %}
+      </span>
+    {% endif %}
+  {% endif %}
+</div>

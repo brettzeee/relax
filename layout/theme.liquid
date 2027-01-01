@@ -18,6 +18,7 @@
     {% render 'typography' %}
     {{ 'relax-core.css' | asset_url | stylesheet_tag }}
     {{ 'relax-discover.css' | asset_url | stylesheet_tag }}
+    {{ 'relax-commerce.css' | asset_url | stylesheet_tag }}
 
     <script
       type="module"
@@ -33,6 +34,12 @@
       src="{{ 'relax-search.js' | asset_url }}"
       defer
     ></script>
+    {% if request.page_type == 'product' %}
+      <script
+        src="{{ 'relax-product.js' | asset_url }}"
+        defer
+      ></script>
+    {% endif %}
   </head>
 
   <body>
